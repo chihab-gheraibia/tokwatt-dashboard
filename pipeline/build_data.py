@@ -95,8 +95,11 @@ def main():
     estimate_rows = []
     for r in est:
         row = dict(r)
+        src = source_map.get(r["source_id"], {})
         row["family"] = task_map.get(r["task"], {}).get("family", "unknown")
-        row["source_name"] = source_map.get(r["source_id"], {}).get("short_name", r["source_id"])
+        row["source_name"] = src.get("short_name", r["source_id"])
+        row["source_year"] = src.get("year")
+        row["peer_reviewed"] = src.get("peer_reviewed")
         row["energy_wh_numeric"] = num(r.get("energy_wh"))
         row["energy_wh_harmonized_numeric"] = num(r.get("energy_wh_harmonized"))
         estimate_rows.append(row)
