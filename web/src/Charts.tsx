@@ -1,100 +1,292 @@
-import React,{useMemo,useState} from 'react';
-import type {Dataset} from './dataTypes';
+import React, {useMemo} from 'react';
+import type {ChartCtx, ChartSpec, ChartState, Filters, Row} from './lib/types';
+import {useDashboard} from './state/DashboardContext';
+import {groupAgg, hasNum, n, unique} from './lib/data';
+import {ChartPanel} from './components/ChartPanel';
 
-type R=Record<string,any>;
-const n=(v:any)=>Number(v); const has=(v:any)=>Number.isFinite(n(v)) && String(v).trim()!=='';
-const fmt=(v:number,d=2)=>Number.isFinite(v)?v.toLocaleString(undefined,{maximumFractionDigits:d}):'?';
-const COLORS=['#8de0c1','#8bb8ff','#e9bb77','#c7a5f5','#ee8d9d','#80d4df','#d4d98b','#b2b8c5','#f0a97a','#9fd39a','#d39be0','#7ec8e3'];
-const FAM:Record<string,string>={classic:'#91a0b2',text:'#4299e1',image:'#48bb78',video:'#ed8936',agentic:'#d53f8c'};
+const FAM: Record<string, string> = {classic: '#91a0b2', text: '#4299e1', image: '#48bb78', video: '#ed8936', agentic: '#d53f8c'};
 
-function Panel({title,desc,children,tag='EMPIRICAL',nobs}:{title:string;desc:string;children:React.ReactNode;tag?:string;nobs?:number|string}){return <article className="chart-panel"><div className="chart-head"><div><span className="eyebrow">{tag}{nobs!=null?` ? n=${nobs}`:''} ? VISUAL ANALYSIS</span><h3>{title}</h3><p>{desc}</p></div></div>{children}</article>}
-function Bar({items,colors}:{items:{label:string;value:number;color?:string}[];colors?:string[]}){const max=Math.max(1,...items.map(x=>Math.abs(x.value)));return <div className="chart-bars">{items.map((x,i)=><div className="bar-row" key={x.label+':'+i}><span title={x.label}>{x.label}</span><div className="bar-track"><i style={{width:`${Math.max(0,Math.abs(x.value))/max*100}%`,background:x.color|| (colors?colors[i%colors.length]:COLORS[i%COLORS.length])}}/></div><b>{fmt(x.value,2)}</b></div>)}</div>}
-function HBar({items,maxLabel=110}:{items:{label:string;value:number;color?:string;tip?:string}[];maxLabel?:number}){const max=Math.max(1,...items.map(x=>x.value));return <div className="chart-bars">{items.slice(0,24).map((x,i)=><div className="bar-row" key={x.label+':'+i}><span title={x.tip||x.label}>{x.label.length>maxLabel?x.label.slice(0,maxLabel-1)+'?':x.label}</span><div className="bar-track"><i style={{width:`${Math.max(0,x.value)/max*100}%`,background:x.color||COLORS[i%COLORS.length]}}/></div><b>{fmt(x.value,3)}</b></div>)}</div>}
-function Scatter({items,xlab='x',ylab='y'}:{items:{x:number;y:number;label:string;color?:string}[];xlab?:string;ylab?:string}){if(!items.length)return <div className="chart-empty">No numeric records available for this comparison.</div>;const xs=items.map(p=>Math.log10(Math.max(p.x,1e-6))),ys=items.map(p=>Math.log10(Math.max(p.y,1e-6)));const minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys);return <svg className="chart-svg" viewBox="0 0 660 280" role="img" aria-label="Scatter plot"><path d="M52 16V228H640" fill="none" stroke="var(--line)"/>{[0,.25,.5,.75,1].map(t=>{const v=minX+(maxX-minX)*t;return <g key={t}><line x1={52+t*570} x2={52+t*570} y1={16} y2={228} stroke="rgba(255,255,255,.04)"/><text x={52+t*570} y={248} textAnchor="middle">{fmt(Math.pow(10,v),v<0?3:1)}</text></g>})}{[0,.25,.5,.75,1].map(t=>{const v=minY+(maxY-minY)*t;return <g key={t}><line x1={52} x2={640} y1={228-t*200} y2={228-t*200} stroke="rgba(255,255,255,.04)"/><text x={46} y={232-t*200} textAnchor="end">{fmt(Math.pow(10,v),v<0?3:1)}</text></g>})}<text x={350} y={272} textAnchor="middle">{xlab}</text><text x={14} y={130} transform="rotate(-90 14 130)" textAnchor="middle">{ylab}</text>{items.map((p,i)=><circle key={i} cx={52+(xs[i]-minX)/(maxX-minX||1)*570} cy={228-(ys[i]-minY)/(maxY-minY||1)*200} r="4" fill={p.color||COLORS[i%COLORS.length]} opacity=".82"><title>{p.label}: {fmt(p.x,4)} / {fmt(p.y,4)}</title></circle>)}</svg>}
-function Histogram({values,bins=14,color='#8de0c1'}:{values:number[];bins?:number;color?:string}){const v=values.filter(x=>x>0&&Number.isFinite(x)).map(Math.log10);if(!v.length)return <div className="chart-empty">No positive values.</div>;const lo=Math.min(...v),hi=Math.max(...v),counts=Array(bins).fill(0);v.forEach(x=>counts[Math.min(bins-1,Math.floor((x-lo)/(hi-lo||1)*bins))]++);const max=Math.max(...counts,1);return <div className="histogram">{counts.map((c,i)=><div key={i} title={`${c} records (${fmt(Math.pow(10,lo+(hi-lo)*i/bins),3)}?${fmt(Math.pow(10,lo+(hi-lo)*(i+1)/bins),3)} Wh)`}><i style={{height:`${c/max*100}%`,background:`linear-gradient(180deg,${color},${color}88)`}}/><small>{fmt(Math.pow(10,lo+(hi-lo)*i/bins),i<3?3:1)}</small></div>)}</div>}
-function Heat({rows,cols,values}:{rows:string[];cols:string[];values:Record<string,number>}){const vals=Object.values(values).filter(Number.isFinite);const max=Math.max(1,...vals),min=Math.min(...vals);return <div className="heat-wrap"><div className="heat-grid" style={{gridTemplateColumns:`minmax(95px,1.2fr) repeat(${cols.length},minmax(52px,1fr))`}}><b></b>{cols.map(c=><b key={c} title={c}>{c}</b>)}{rows.map(r=><React.Fragment key={r}><b title={r}>{r}</b>{cols.map(c=>{const v=values[`${r}|${c}`];const t=v==null?0:(Math.log10(Math.max(v,1e-9))-Math.log10(Math.max(min,1e-9)))/(Math.log10(Math.max(max,1e-9))-Math.log10(Math.max(min,1e-9))||1);return <span key={c} title={`${r} / ${c}: ${v==null?'no data':fmt(v,3)+' gCO2e/task'}`} style={{background:v==null?'var(--surface2)':`rgba(237,137,54,${.10+.82*t})`,color:v!=null&&t>.55?'#111':'var(--text)'}}>{v==null?'?':fmt(v,v<1?2:1)}</span>})}</React.Fragment>)}</div></div>}
-function LineChart({series,xs,xlab='',ylab='',logY=false}:{series:{name:string;color:string;values:(number|null)[]}[];xs:(string|number)[];xlab?:string;ylab?:string;logY?:boolean}){const flat=series.flatMap(s=>s.values).filter((v):v is number=>v!=null&&Number.isFinite(v)&&( !logY||v>0));if(!flat.length)return <div className="chart-empty">No time-series values available.</div>;const ys=flat.map(v=>logY?Math.log10(v):v);const minY=Math.min(...ys),maxY=Math.max(...ys);const W=660,H=280,P={l:56,r:16,t:14,b:40};const x=(i:number)=>P.l+i/(Math.max(xs.length-1,1))*(W-P.l-P.r);const y=(v:number)=>H-P.b-(((logY?Math.log10(Math.max(v,1e-9)):v)-minY)/(maxY-minY||1))*(H-P.t-P.b);return <svg className="chart-svg" viewBox={`0 0 ${W} ${H}`} role="img"><path d={`M${P.l} ${P.t}V${H-P.b}H${W-P.r}`} fill="none" stroke="var(--line)"/>{[0,.25,.5,.75,1].map(t=>{const vv=minY+(maxY-minY)*t;const yy=H-P.b-t*(H-P.t-P.b);const label=logY?Math.pow(10,vv):vv;return <g key={t}><line x1={P.l} x2={W-P.r} y1={yy} y2={yy} stroke="rgba(255,255,255,.04)"/><text x={P.l-6} y={yy+4} textAnchor="end">{fmt(label,Math.abs(label)<10?2:0)}</text></g>})}{xs.map((lab,i)=>(i%Math.ceil(xs.length/8)===0||i===xs.length-1)?<text key={i} x={x(i)} y={H-10} textAnchor="middle">{lab}</text>:null)}<text x={(W+P.l)/2} y={H-2} textAnchor="middle">{xlab}</text><text x={14} y={H/2} transform={`rotate(-90 14 ${H/2})`} textAnchor="middle">{ylab}</text>{series.map(s=>{const pts=s.values.map((v,i)=>v!=null&&Number.isFinite(v)&&( !logY||v>0)?`${x(i)},${y(v)}`:null).filter(Boolean);return <g key={s.name}>{pts.length>1&&<polyline points={pts.join(' ')} fill="none" stroke={s.color} strokeWidth="2.2"/>}{s.values.map((v,i)=>v!=null&&Number.isFinite(v)&&( !logY||v>0)?<circle key={i} cx={x(i)} cy={y(v)} r="3.2" fill={s.color}><title>{s.name} {xs[i]}: {fmt(v,3)}</title></circle>:null)}</g>})}{series.map((s,i)=><g key={s.name}><rect x={P.l+8+i*150} y={P.t} width="10" height="10" fill={s.color} rx="2"/><text x={P.l+22+i*150} y={P.t+9}>{s.name}</text></g>)}</svg>}
-function BoxLike({items}:{items:{label:string;min:number;med:number;max:number;n:number;color?:string}[]}){const vals=items.flatMap(x=>[x.min,x.med,x.max]).filter(v=>v>0);if(!vals.length)return <div className="chart-empty">No data.</div>;const logs=vals.map(v=>Math.log10(v));const lo=Math.min(...logs),hi=Math.max(...logs);const sx=(v:number)=>60+((Math.log10(Math.max(v,1e-6))-lo)/(hi-lo||1))*560;return <svg className="chart-svg" viewBox={`0 0 660 ${Math.max(120,items.length*34+40)}`} role="img"><path d="M60 12V{H}" fill="none" stroke="var(--line)"/>{[0,.25,.5,.75,1].map(t=>{const v=Math.pow(10,lo+(hi-lo)*t);const x=sx(v);return <g key={t}><line x1={x} x2={x} y1={10} y2={items.length*34+10} stroke="rgba(255,255,255,.04)"/><text x={x} y={items.length*34+30} textAnchor="middle">{fmt(v,v<1?3:1)}</text></g>})}{items.map((it,i)=>{const y=24+i*34;const c=it.color||COLORS[i%COLORS.length];return <g key={it.label}><text x={56} y={y+4} textAnchor="end" fill="var(--muted)" fontSize="9">{it.label.length>10?it.label.slice(0,10)+'?':it.label}</text><line x1={sx(it.min)} x2={sx(it.max)} y1={y} y2={y} stroke={c} strokeWidth="2"/><circle cx={sx(it.min)} cy={y} r="2.5" fill={c}><title>min {fmt(it.min,4)}</title></circle><circle cx={sx(it.max)} cy={y} r="2.5" fill={c}><title>max {fmt(it.max,4)}</title></circle><rect x={sx(it.med)-5} y={y-5} width="10" height="10" fill={c} rx="2"><title>median {fmt(it.med,4)} (n={it.n})</title></rect><text x={sx(it.max)+8} y={y+4} fontSize="8" fill="var(--muted)">n={it.n}</text></g>})}</svg>}
+type Metric = ChartState['metric'];
+const baseState = (metric: Metric, overrides: Partial<ChartState> = {}): ChartState => ({
+  kind: 'bar', metric, agg: 'count', bins: 12, scale: 'linear', sort: 'desc', topN: 20,
+  showLabels: true, normalize: false, ...overrides,
+});
+const sortItems = (items: {label: string; value: number; color?: string; n?: number}[], state: ChartState) => items
+  .filter(item => Number.isFinite(item.value))
+  .sort((a, b) => state.sort === 'label' ? a.label.localeCompare(b.label) : state.sort === 'asc' ? a.value - b.value : b.value - a.value)
+  .slice(0, state.topN);
+const positive = (rows: Row[], key: string) => rows.filter(row => hasNum(row[key]) && n(row[key]) > 0);
 
-export default function Charts({data}:{data:Dataset}){
-  const [family,setFamily]=useState('all');
-  const [metric,setMetric]=useState('energy_wh_harmonized_numeric');
-  const [task,setTask]=useState('all');
-  const [method,setMethod]=useState('all');
-  const [source,setSource]=useState('all');
-  const [logMacro,setLogMacro]=useState(true);
+export default function Charts() {
+  const ctx = useDashboard();
+  const {data, filters, chartStates, rows, allRows, patchChartState, resetChartState, applySelection} = ctx;
+  if (!data) return null;
+  const metric: Metric = filters.harmonized ? 'energy_wh_harmonized_numeric' : 'energy_wh_numeric';
 
-  const rowsAll=data.estimates||[];
-  const tasks=useMemo(()=>Array.from(new Set(rowsAll.map(r=>r.task).filter(Boolean))).sort(),[rowsAll]);
-  const families=useMemo(()=>Array.from(new Set(rowsAll.map(r=>r.family).filter(Boolean))).sort(),[rowsAll]);
-  const methods=useMemo(()=>Array.from(new Set(rowsAll.map(r=>r.method||'Not specified'))).sort(),[rowsAll]);
-  const sources=useMemo(()=>Array.from(new Set(rowsAll.map(r=>r.source_name||r.source_id).filter(Boolean))).sort(),[rowsAll]);
+  const specs: ChartSpec[] = useMemo(() => [
+    {
+      id: 'energy-ladder', title: 'Reference energy ladder', desc: 'Curated central Wh by task, sorted by magnitude.', layer: 'REFERENCE', kinds: ['bar', 'hbar'],
+      defaultState: baseState(metric, {agg: 'median', scale: 'log', sort: 'asc', topN: 30}),
+      getData: ({state}: ChartCtx) => {
+        const items = (data.task_defaults || []).map((task: Row) => ({label: task.label || task.task_id, value: n(task.central_wh), color: FAM[task.family], n: n(task.n_estimates)})).filter(item => item.value > 0);
+        return {kind: 'bar', items: sortItems(items, state), n: items.length, csvRows: items};
+      },
+    },
+    {
+      id: 'task-reference-range', title: 'Task reference ranges', desc: 'Low, central and high reference Wh for each in-app task.', layer: 'REFERENCE', kinds: ['table'],
+      defaultState: baseState(metric, {agg: 'median', sort: 'asc', topN: 30}),
+      getData: () => {
+        const table = (data.task_defaults || []).filter((task: Row) => task.in_app === 'yes').map((task: Row) => ({
+          task: task.label || task.task_id, low_wh: n(task.low_wh), central_wh: n(task.central_wh), high_wh: n(task.high_wh), n_estimates: n(task.n_estimates), n_sources: n(task.n_sources),
+        }));
+        return {kind: 'table', columns: ['task', 'low_wh', 'central_wh', 'high_wh', 'n_estimates', 'n_sources'], rows: table, n: table.length, csvRows: table};
+      },
+    },
+    {
+      id: 'distribution', title: 'Energy distribution', desc: 'Histogram of visible positive energy values.', layer: 'EMPIRICAL', kinds: ['histogram'],
+      defaultState: baseState(metric, {kind: 'histogram', bins: 14, scale: 'log'}),
+      getData: ({rows, state}: ChartCtx) => {
+        const values = positive(rows, state.metric).map(row => n(row[state.metric]));
+        return {kind: 'histogram', values, n: values.length, color: '#8de0c1', csvRows: values.map((value, i) => ({i, value_wh: value}))};
+      },
+    },
+    {
+      id: 'task-mean', title: 'Mean energy by task', desc: 'Arithmetic mean of the selected metric in the filtered view.', layer: 'EMPIRICAL', kinds: ['bar', 'hbar'],
+      defaultState: baseState(metric, {agg: 'mean', scale: 'log'}),
+      getData: ({rows, state}: ChartCtx) => {
+        const items = groupAgg(positive(rows, state.metric), state.groupBy || 'task', state.metric, 'mean');
+        return {kind: 'bar', items: sortItems(items, state), n: items.reduce((sum, item) => sum + item.n, 0), csvRows: items};
+      },
+    },
+    {
+      id: 'task-median', title: 'Median energy by task', desc: 'Robust central tendency for each task in the filtered view.', layer: 'EMPIRICAL', kinds: ['bar', 'hbar'],
+      defaultState: baseState(metric, {agg: 'median', scale: 'log'}),
+      getData: ({rows, state}: ChartCtx) => {
+        const items = groupAgg(positive(rows, state.metric), state.groupBy || 'task', state.metric, 'median');
+        return {kind: 'bar', items: sortItems(items, state), n: items.reduce((sum, item) => sum + item.n, 0), csvRows: items};
+      },
+    },
+    {
+      id: 'task-grouped', title: 'Grouped energy comparison', desc: 'Use the Group by control to compare tasks, families, sources, methods or years.', layer: 'EMPIRICAL', kinds: ['bar', 'hbar'],
+      defaultState: baseState(metric, {agg: 'median', scale: 'log', groupBy: 'family'}),
+      getData: ({rows, state}: ChartCtx) => {
+        const key = state.groupBy || 'family';
+        const items = groupAgg(positive(rows, state.metric), key, state.metric, state.agg)
+          .map(item => ({...item, color: key === 'family' ? FAM[item.label] : undefined}));
+        return {kind: 'bar', items: sortItems(items, state), n: items.reduce((sum, item) => sum + item.n, 0), csvRows: items};
+      },
+    },
+    {
+      id: 'family-metric', title: 'Family energy profile', desc: 'Selected metric aggregated by workload family.', layer: 'EMPIRICAL', kinds: ['bar', 'hbar'],
+      defaultState: baseState(metric, {agg: 'median', scale: 'log'}),
+      getData: ({rows, state}: ChartCtx) => {
+        const items = groupAgg(positive(rows, state.metric), 'family', state.metric, state.agg).map(item => ({...item, color: FAM[item.label]}));
+        return {kind: 'bar', items: sortItems(items, state), n: items.reduce((sum, item) => sum + item.n, 0), csvRows: items};
+      },
+    },
+    {
+      id: 'source-count', title: 'Evidence concentration by source', desc: 'Visible record counts by source. Concentrated evidence is flagged.', layer: 'EMPIRICAL', kinds: ['bar', 'hbar'],
+      defaultState: baseState(metric, {agg: 'count', topN: 12}),
+      getData: ({rows, state}: ChartCtx) => {
+        const items = groupAgg(rows, 'source_name', state.metric, 'count');
+        return {kind: 'bar', items: sortItems(items, state), n: rows.length, csvRows: items};
+      },
+      caveat: ({rows}: ChartCtx) => {
+        const counts = groupAgg(rows, 'source_id', metric, 'count').sort((a, b) => b.value - a.value);
+        const share = counts.length && rows.length ? counts[0].value / rows.length * 100 : 0;
+        return share > 50 ? `One source contributes ${share.toFixed(1)}% of visible records.` : '';
+      },
+    },
+    {
+      id: 'source-metric', title: 'Energy by source', desc: 'Selected metric aggregated by source with valid numeric values.', layer: 'EMPIRICAL', kinds: ['bar', 'hbar'],
+      defaultState: baseState(metric, {agg: 'median', scale: 'log', topN: 12}),
+      getData: ({rows, state}: ChartCtx) => {
+        const items = groupAgg(positive(rows, state.metric), 'source_name', state.metric, state.agg);
+        return {kind: 'bar', items: sortItems(items, state), n: items.reduce((sum, item) => sum + item.n, 0), csvRows: items};
+      },
+    },
+    {
+      id: 'model-top', title: 'Top models in filtered view', desc: 'Highest model-level median of the selected metric.', layer: 'EMPIRICAL', kinds: ['bar', 'hbar'],
+      defaultState: baseState(metric, {agg: 'median', scale: 'log', topN: 12}),
+      getData: ({rows, state}: ChartCtx) => {
+        const items = groupAgg(positive(rows, state.metric), 'model', state.metric, 'median');
+        return {kind: 'bar', items: sortItems(items, state), n: items.reduce((sum, item) => sum + item.n, 0), csvRows: items};
+      },
+    },
+    {
+      id: 'evidence-concentration', title: 'Source share of visible records', desc: 'Percentage contribution of each source to the filtered view.', layer: 'EMPIRICAL', kinds: ['bar', 'hbar'],
+      defaultState: baseState(metric, {agg: 'count', topN: 12}),
+      getData: ({rows, state}: ChartCtx) => {
+        const total = rows.length || 1;
+        const items = groupAgg(rows, 'source_name', state.metric, 'count').map(item => ({...item, value: item.value / total * 100}));
+        return {kind: 'bar', items: sortItems(items, state), n: rows.length, csvRows: items};
+      },
+    },
+    {
+      id: 'reported-vs-harmonized', title: 'Reported vs harmonized energy', desc: 'Log-log scatter of records with both scalar values.', layer: 'EMPIRICAL', kinds: ['scatter'],
+      defaultState: baseState(metric, {kind: 'scatter', scale: 'log', showLabels: false, topN: 800}),
+      getData: ({rows, state}: ChartCtx) => {
+        const items = rows.filter(row => hasNum(row.energy_wh_numeric) && hasNum(row.energy_wh_harmonized_numeric) && n(row.energy_wh_numeric) > 0 && n(row.energy_wh_harmonized_numeric) > 0)
+          .slice(0, state.topN)
+          .map(row => ({x: n(row.energy_wh_numeric), y: n(row.energy_wh_harmonized_numeric), label: row.estimate_id || row.model || 'estimate', color: FAM[row.family] || '#8bb8ff'}));
+        return {kind: 'scatter', items, logX: true, logY: true, xlab: 'Reported Wh', ylab: 'Harmonized Wh', n: items.length, csvRows: items};
+      },
+    },
+    {
+      id: 'token-vs-energy', title: 'Tokens vs harmonized energy', desc: 'Log-log scatter for records with token counts and scalar energy.', layer: 'EMPIRICAL', kinds: ['scatter'],
+      defaultState: baseState(metric, {kind: 'scatter', scale: 'log', showLabels: false, topN: 800}),
+      getData: ({rows, state}: ChartCtx) => {
+        const items = positive(rows, 'energy_wh_harmonized_numeric').filter(row => hasNum(row.tokens_in) && n(row.tokens_in) > 0).slice(0, state.topN)
+          .map(row => ({x: n(row.tokens_in), y: n(row.energy_wh_harmonized_numeric), label: `${row.estimate_id} ${row.task || ''}`, color: FAM[row.family] || '#8bb8ff'}));
+        return {kind: 'scatter', items, logX: true, logY: true, xlab: 'Tokens in', ylab: 'Harmonized Wh', n: items.length, csvRows: items};
+      },
+    },
+    {
+      id: 'task-grid-heat', title: 'Task x grid emissions', desc: 'Reference: task central Wh multiplied by grid carbon intensity.', layer: 'REFERENCE', kinds: ['heatmap'],
+      defaultState: baseState(metric, {kind: 'heatmap', scale: 'log', topN: 20}),
+      getData: () => {
+        const rowNames = unique((data.tasks || []).map((task: Row) => task.task_id)).slice(0, 14);
+        const cols = unique((data.grid_carbon || []).map((grid: Row) => grid.region)).slice(0, 8);
+        const values: Record<string, number> = {};
+        rowNames.forEach(taskId => cols.forEach(region => {
+          const taskDefault = (data.task_defaults || []).find((task: Row) => task.task_id === taskId);
+          const grid = (data.grid_carbon || []).find((item: Row) => item.region === region);
+          if (taskDefault && grid && hasNum(taskDefault.central_wh) && hasNum(grid.carbon_intensity_gco2e_per_kwh)) {
+            values[`${taskId}|${region}`] = n(taskDefault.central_wh) / 1000 * n(grid.carbon_intensity_gco2e_per_kwh);
+          }
+        }));
+        const csvRows = Object.entries(values).map(([key, value]) => {
+          const [task, region] = key.split('|');
+          return {task, region, gco2e_per_task: value};
+        });
+        return {kind: 'heatmap', rows: rowNames, cols, values, n: csvRows.length, csvRows};
+      },
+    },
+    {
+      id: 'method-family-heat', title: 'Method x family coverage', desc: 'Visible record counts by method and workload family.', layer: 'EMPIRICAL', kinds: ['heatmap'],
+      defaultState: baseState(metric, {kind: 'heatmap', topN: 20}),
+      getData: ({rows}: ChartCtx) => {
+        const families = unique(rows.map(row => row.family)).slice(0, 6);
+        const methods = unique(rows.map(row => row.method || 'Not specified')).slice(0, 7);
+        const values: Record<string, number> = {};
+        families.forEach(family => methods.forEach(method => {
+          values[`${family}|${method}`] = rows.filter(row => row.family === family && (row.method || 'Not specified') === method).length;
+        }));
+        const csvRows = Object.entries(values).map(([key, value]) => {
+          const [family, method] = key.split('|');
+          return {family, method, records: value};
+        });
+        return {kind: 'heatmap', rows: families, cols: methods, values, n: rows.length, csvRows};
+      },
+    },
+    {
+      id: 'peer-family-heat', title: 'Peer review x family coverage', desc: 'Visible record counts by source peer-review status and family.', layer: 'EMPIRICAL', kinds: ['heatmap'],
+      defaultState: baseState(metric, {kind: 'heatmap', topN: 20}),
+      getData: ({rows}: ChartCtx) => {
+        const families = unique(rows.map(row => row.family)).slice(0, 6);
+        const peer = unique(rows.map(row => String(row.peer_reviewed || 'unknown'))).slice(0, 5);
+        const values: Record<string, number> = {};
+        families.forEach(family => peer.forEach(status => {
+          values[`${family}|${status}`] = rows.filter(row => row.family === family && String(row.peer_reviewed || 'unknown') === status).length;
+        }));
+        const csvRows = Object.entries(values).map(([key, value]) => {
+          const [family, status] = key.split('|');
+          return {family, peer_reviewed: status, records: value};
+        });
+        return {kind: 'heatmap', rows: families, cols: peer, values, n: rows.length, csvRows};
+      },
+    },
+    {
+      id: 'method-coverage', title: 'Method coverage', desc: 'Visible records by reported measurement or estimation method.', layer: 'EMPIRICAL', kinds: ['bar', 'hbar'],
+      defaultState: baseState(metric, {agg: 'count'}),
+      getData: ({rows, state}: ChartCtx) => {
+        const items = groupAgg(rows, 'method', state.metric, 'count');
+        return {kind: 'bar', items: sortItems(items, state), n: rows.length, csvRows: items};
+      },
+    },
+    {
+      id: 'model-access', title: 'Model access coverage', desc: 'Visible records by model access type.', layer: 'EMPIRICAL', kinds: ['bar', 'hbar'],
+      defaultState: baseState(metric, {agg: 'count'}),
+      getData: ({rows, state}: ChartCtx) => {
+        const items = groupAgg(rows, 'model_access', state.metric, 'count');
+        return {kind: 'bar', items: sortItems(items, state), n: rows.length, csvRows: items};
+      },
+    },
+    {
+      id: 'peer-review', title: 'Peer-review coverage', desc: 'Visible records by source peer-review status.', layer: 'EMPIRICAL', kinds: ['bar', 'hbar'],
+      defaultState: baseState(metric, {agg: 'count'}),
+      getData: ({rows, state}: ChartCtx) => {
+        const items = groupAgg(rows, 'peer_reviewed', state.metric, 'count');
+        return {kind: 'bar', items: sortItems(items, state), n: rows.length, csvRows: items};
+      },
+    },
+    {
+      id: 'source-year-trend', title: 'Evidence by source year', desc: 'Line view of visible records by source publication year.', layer: 'EMPIRICAL', kinds: ['line', 'bar'],
+      defaultState: baseState(metric, {kind: 'line', agg: 'count', sort: 'label'}),
+      getData: ({rows, state}: ChartCtx) => {
+        const counts = groupAgg(rows.filter(row => row.source_year), 'source_year', state.metric, 'count')
+          .sort((a, b) => a.label.localeCompare(b.label));
+        return {kind: 'line', points: counts.map(item => ({label: item.label, value: item.value})), xlab: 'Source year', ylab: 'Visible records', n: rows.length, csvRows: counts};
+      },
+    },
+    {
+      id: 'year-coverage', title: 'Source year coverage', desc: 'Visible records by publication year.', layer: 'EMPIRICAL', kinds: ['bar', 'hbar'],
+      defaultState: baseState(metric, {agg: 'count', sort: 'label', topN: 30}),
+      getData: ({rows, state}: ChartCtx) => {
+        const items = groupAgg(rows.filter(row => row.source_year), 'source_year', state.metric, 'count');
+        return {kind: 'bar', items: sortItems(items, state), n: rows.length, csvRows: items};
+      },
+    },
+    {
+      id: 'grid-carbon', title: 'Grid carbon intensity', desc: 'Highest and lowest reference grid carbon intensities.', layer: 'REFERENCE', kinds: ['bar', 'hbar'],
+      defaultState: baseState(metric, {agg: 'mean', sort: 'desc', topN: 16}),
+      getData: ({state}: ChartCtx) => {
+        const all = (data.grid_carbon || []).filter((grid: Row) => hasNum(grid.carbon_intensity_gco2e_per_kwh))
+          .sort((a: Row, b: Row) => n(b.carbon_intensity_gco2e_per_kwh) - n(a.carbon_intensity_gco2e_per_kwh));
+        const selected = [...all.slice(0, 8), ...all.slice(-6)].filter((grid, i, array) => array.findIndex(item => item.region === grid.region) === i);
+        const items = selected.map(grid => ({label: grid.region, value: n(grid.carbon_intensity_gco2e_per_kwh), n: 1}));
+        return {kind: 'bar', items: sortItems(items, state), n: all.length, csvRows: all.map(grid => ({region: grid.region, iso: grid.iso_code, gco2e_per_kwh: n(grid.carbon_intensity_gco2e_per_kwh)}))};
+      },
+    },
+    {
+      id: 'top-records', title: 'Top energy records', desc: 'Highest selected-metric records in the filtered view.', layer: 'EMPIRICAL', kinds: ['bar', 'hbar'],
+      defaultState: baseState(metric, {agg: 'max', scale: 'log', topN: 12}),
+      getData: ({rows, state}: ChartCtx) => {
+        const items = positive(rows, state.metric).sort((a, b) => n(b[state.metric]) - n(a[state.metric])).slice(0, state.topN)
+          .map(row => ({label: String(row.task || row.estimate_id || 'record').slice(0, 28), value: n(row[state.metric]), color: FAM[row.family] || '#8bb8ff', n: 1}));
+        return {kind: 'bar', items, n: items.length, csvRows: items};
+      },
+    },
+    {
+      id: 'reference-tables', title: 'Reference parameter tables', desc: 'Equivalents, macro benchmarks, parameters, boundary components and token factors.', layer: 'REFERENCE', kinds: ['table'],
+      defaultState: baseState(metric, {topN: 40}),
+      getData: () => {
+        const table = [
+          ...(data.equivalents || []).map((item: Row) => ({table: 'equivalents', id: item.eq_id, label: item.label, value: item.energy_wh, notes: item.notes})),
+          ...(data.macro || []).map((item: Row) => ({table: 'macro', id: item.macro_id, label: `${item.indicator} / ${item.region}`, value: `${item.value} ${item.unit}`, notes: item.notes})),
+          ...(data.parameters || []).map((item: Row) => ({table: 'parameters', id: item.parameter, label: item.parameter, value: item.value, notes: item.notes})),
+          ...(data.boundary_components || []).map((item: Row) => ({table: 'boundary', id: item.component, label: item.component, value: item.values, notes: item.meaning})),
+          ...(data.token_factors || []).map((item: Row) => ({table: 'token_factors', id: item.factor_id, label: `${item.model} / ${item.token_type}`, value: item.wh_per_million_tokens, notes: item.notes})),
+        ].slice(0, 60);
+        return {kind: 'table', columns: ['table', 'id', 'label', 'value', 'notes'], rows: table, n: table.length, csvRows: table};
+      },
+    },
+  ], [data, metric]);
 
-  const rows=useMemo(()=>rowsAll.filter(r=>(family==='all'||r.family===family)&&(task==='all'||r.task===task)&&(method==='all'||(r.method||'Not specified')===method)&&(source==='all'||(r.source_name||r.source_id)===source)&&has(r[metric])),[rowsAll,family,task,method,source,metric]);
-  const valid=rows.map(r=>n(r[metric])).filter(x=>x>0&&Number.isFinite(x));
+  const getState = (spec: ChartSpec): ChartState => ({...spec.defaultState, ...(chartStates[spec.id] || {})} as ChartState);
 
-  const taskAgg=useMemo(()=>tasks.map(t=>{const a=rows.filter(r=>r.task===t).map(r=>n(r[metric])).filter(x=>x>0);return {label:t,value:a.length?a.reduce((x,y)=>x+y,0)/a.length:0,n:a.length}}).filter(x=>x.value>0).sort((a,b)=>b.value-a.value),[rows,tasks,metric]);
-  const taskMed=useMemo(()=>tasks.map(t=>{const a=rows.filter(r=>r.task===t).map(r=>n(r[metric])).filter(x=>x>0).sort((x,y)=>x-y);const m=a.length? (a.length%2?a[(a.length-1)/2]:(a[a.length/2-1]+a[a.length/2])/2):0;return {label:t,value:m,n:a.length}}).filter(x=>x.value>0).sort((a,b)=>b.value-a.value),[rows,tasks,metric]);
-  const sourceAgg=useMemo(()=>{const m=new Map<string,number>();rows.forEach(r=>{const k=r.source_name||r.source_id||'Unknown';m.set(k,(m.get(k)||0)+1)});return [...m].map(([label,value])=>({label,value})).sort((a,b)=>b.value-a.value).slice(0,12)},[rows]);
-  const familyAgg=families.map(f=>({label:f,value:rows.filter(r=>r.family===f).length,color:FAM[f]})).filter(x=>x.value>0);
-  const scatter=rows.filter(r=>has(r.energy_wh_numeric)&&has(r.energy_wh_harmonized_numeric)).slice(0,600).map(r=>({x:n(r.energy_wh_numeric),y:n(r.energy_wh_harmonized_numeric),label:r.estimate_id||r.model||'estimate',color:FAM[r.family]||'#8bb8ff'}));
-  const heatRows=tasks.slice(0,14); const heatCols=Array.from(new Set((data.grid_carbon||[]).map(g=>g.region))).slice(0,8);
-  const heatValues:Record<string,number>={}; heatRows.forEach(t=>heatCols.forEach(c=>{const d=(data.task_defaults||[]).find(x=>x.task_id===t);const g=(data.grid_carbon||[]).find(x=>x.region===c);if(d&&g&&has(d.central_wh)&&has(g.carbon_intensity_gco2e_per_kwh)) heatValues[`${t}|${c}`]=n(d.central_wh)/1000*n(g.carbon_intensity_gco2e_per_kwh)}));
-  const macro=(data.macro||[]).filter(r=>String(r.year||'').match(/^\d{4}$/));
-  const macroYears=Array.from(new Set(macro.map(r=>String(r.year)))).sort();
-  const macroSeries=['data_centre_electricity','ai_optimized_server_electricity','conventional_server_electricity'].map((k,i)=>({name:k.replace(/_/g,' '),color:COLORS[i],values:macroYears.map(y=>{const v=macro.find(r=>String(r.year)===y && r.indicator===k && (r.region==='World'||!r.region));return v&&has(v.value)?n(v.value):null})})).filter(s=>s.values.some(v=>v!=null));
-  const methodAgg=Object.entries(rows.reduce((a:R,r)=>{const k=r.method||'Not specified';a[k]=(a[k]||0)+1;return a;},{} as R)).map(([label,value])=>({label,value:Number(value)})).sort((a,b)=>b.value-a.value);
-  const modelAccess=Object.entries(rows.reduce((a:R,r)=>{const k=r.model_access||'unknown';a[k]=(a[k]||0)+1;return a;},{} as R)).map(([label,value])=>({label,value:Number(value)})).sort((a,b)=>b.value-a.value);
-  const peerRows=rows.map(r=>{const s=(data.sources||[]).find(x=>x.source_id===r.source_id);return s?.peer_reviewed||'unknown'});
-  const peerAgg=Object.entries(peerRows.reduce((a:R,k)=>{a[k]=(a[k]||0)+1;return a;},{} as R)).map(([label,value])=>({label,value:Number(value)})).sort((a,b)=>b.value-a.value);
-  const yearAgg=Object.entries(rows.reduce((a:R,r)=>{const y=r.source_year|| (data.sources||[]).find(s=>s.source_id===r.source_id)?.year; if(!y) return a; a[String(y)]=(a[String(y)]||0)+1; return a;},{} as R)).map(([label,value])=>({label,value:Number(value),year:label})).sort((a,b)=>String(a.label).localeCompare(String(b.label)));
-  const ratioRows=rowsAll.filter(r=>has(r.energy_wh_numeric)&&has(r.energy_wh_harmonized_numeric)&&n(r.energy_wh_numeric)>0).map(r=>({r:n(r.energy_wh_harmonized_numeric)/n(r.energy_wh_numeric),label:r.estimate_id||r.task,family:r.family}));
-  const ratioVals=ratioRows.map(x=>x.r);
-  const tokenScatter=rowsAll.filter(r=>has(r.tokens_in)&&has(r.energy_wh_harmonized_numeric)&&n(r.tokens_in)>0&&n(r.energy_wh_harmonized_numeric)>0).map(r=>({x:n(r.tokens_in),y:n(r.energy_wh_harmonized_numeric),label:`${r.estimate_id} ${r.task}`,color:FAM[r.family]||'#8bb8ff'}));
-  const chat=rowsAll.filter(r=>r.task==='chat_short'&&has(r[metric])).map(r=>({label:(r.model||r.estimate_id||'chat').slice(0,26),value:n(r[metric]),color:(r.source_name||'').includes('Jegham')?'#ed8936':'#8bb8ff',tip:`${r.estimate_id} ? ${r.source_name||r.source_id}`}));
-  const top=rowsAll.filter(r=>has(r[metric])).sort((a,b)=>n(b[metric])-n(a[metric])).slice(0,12).map(r=>({label:(r.task||r.estimate_id||'record').slice(0,28),value:n(r[metric]),color:FAM[r.family]||'#8bb8ff',tip:r.estimate_id}));
-  const boxItems=families.map(f=>{const a=rowsAll.filter(r=>r.family===f && has(r[metric])).map(r=>n(r[metric])).filter(v=>v>0).sort((x,y)=>x-y); if(!a.length) return null; const med=a.length%2?a[(a.length-1)/2]:(a[a.length/2-1]+a[a.length/2])/2; return {label:f,min:a[0],med,max:a[a.length-1],n:a.length,color:FAM[f]||'#8bb8ff'};}).filter(Boolean) as any[];
-  const boundaryBars=(data.boundary_components||[]).map((c:R)=>{const key=c.component; const counts=(data.summary?.boundary_counts||{})[key]||{}; const total=Object.values(counts).reduce((a:number,b:any)=>a+Number(b||0),0) as number; const yes=Number(counts.yes||0)+Number(counts.approx||0)+Number(counts.partial||0); return {label:String(c.component||'').replace('incl_','').replace(/_/g,' '),value: total?yes/total*100:0};});
-  const carbonCompare=(data.grid_carbon||[]).filter((g:R)=>has(g.carbon_intensity_gco2e_per_kwh)).sort((a:R,b:R)=>n(b.carbon_intensity_gco2e_per_kwh)-n(a.carbon_intensity_gco2e_per_kwh));
-  const carbonTop=[...carbonCompare.slice(0,8), ...carbonCompare.slice(-6)].filter((v,i,a)=>a.findIndex(x=>x.region===v.region)===i).map((g:R)=>({label:g.region,value:n(g.carbon_intensity_gco2e_per_kwh)}));
-  const equiv=(data.equivalents||[]).map((e:R)=>({label:e.label,value:n(e.energy_wh)})).filter(x=>x.value>0);
-
-  return <div className="content"><div className="page-head"><div className="eyebrow">INTERACTIVE VISUAL LABORATORY ? NOTEBOOK FIGURES REBUILT</div><h1>Charts & visual analysis.</h1><p>Explore TokWatt evidence through linked filters. Empirical charts recompute from the generated dataset; reference/scenario panels stay explicitly labelled.</p></div>
-  <div className="chart-filters">
-    <label>Workload family<select value={family} onChange={e=>setFamily(e.target.value)}><option value="all">All families</option>{families.map(x=><option key={x}>{x}</option>)}</select></label>
-    <label>Task<select value={task} onChange={e=>setTask(e.target.value)}><option value="all">All tasks</option>{tasks.map(x=><option key={x}>{x}</option>)}</select></label>
-    <label>Method<select value={method} onChange={e=>setMethod(e.target.value)}><option value="all">All methods</option>{methods.map(x=><option key={x}>{x}</option>)}</select></label>
-    <label>Source<select value={source} onChange={e=>setSource(e.target.value)}><option value="all">All sources</option>{sources.map(x=><option key={x}>{x}</option>)}</select></label>
-    <label>Energy metric<select value={metric} onChange={e=>setMetric(e.target.value)}><option value="energy_wh_harmonized_numeric">Harmonized energy (Wh)</option><option value="energy_wh_numeric">Reported energy (Wh)</option></select></label>
-    <div className="filter-count"><b>{valid.length.toLocaleString()}</b><small>records in view</small></div>
-  </div>
-
-  <div className="chart-grid">
-    <Panel title="Energy ladder by task" desc="Reference central/low/high ranges by task, sorted by central value (log scale)." tag="REFERENCE" nobs={(data.task_defaults||[]).length}><Bar items={(data.task_defaults||[]).slice().sort((a:R,b:R)=>n(a.central_wh)-n(b.central_wh)).map((t:R)=>({label:t.label||t.task_id,value:n(t.central_wh),color:FAM[t.family]}))}/></Panel>
-    <Panel title="Energy distribution (log bins)" desc="Distribution of positive selected energy measurements on a log10 scale." nobs={valid.length}><Histogram values={valid}/></Panel>
-    <Panel title="Mean energy by task" desc="Arithmetic mean of selected metric. Tasks with no matching records are omitted." nobs={taskAgg.reduce((a,x)=>a+x.n,0)}><Bar items={taskAgg.map(x=>({label:x.label,value:x.value}))}/></Panel>
-    <Panel title="Median energy by task" desc="Median of selected metric; more robust to extreme high-energy records." nobs={taskMed.reduce((a,x)=>a+x.n,0)}><Bar items={taskMed.map(x=>({label:x.label,value:x.value,color:'#8bb8ff'}))}/></Panel>
-    <Panel title="Evidence concentration" desc="Number of visible records contributed by each source (top 12)." nobs={rows.length}><Bar items={sourceAgg}/></Panel>
-    <Panel title="Family coverage" desc="Count of records by task family under current filters." nobs={rows.length}><Bar items={familyAgg}/></Panel>
-    <Panel title="Reported vs harmonized energy" desc="Each point is a record with both numeric values. Axes are log10." nobs={scatter.length}><Scatter items={scatter} xlab="Reported Wh (log10)" ylab="Harmonized Wh (log10)"/></Panel>
-    <Panel title="Task ? grid operational emissions" desc="Reference calculation: central Wh / 1000 ? grid gCO2e/kWh = gCO2e per task." tag="REFERENCE"><Heat rows={heatRows} cols={heatCols} values={heatValues}/></Panel>
-    <Panel title="Task reference ranges (central)" desc="Curated central reference values by task from task_defaults." tag="REFERENCE" nobs={(data.task_defaults||[]).length}><Bar items={(data.task_defaults||[]).map((t:R)=>({label:t.label||t.task_id,value:n(t.central_wh),color:FAM[t.family]})).filter(x=>x.value>0).sort((a,b)=>b.value-a.value)}/></Panel>
-    <Panel title="Method coverage" desc="Empirical record counts by reported measurement method." nobs={rows.length}><Bar items={methodAgg}/></Panel>
-    <Panel title="Boundary coverage (% counted/approx)" desc="Share of empirical records where each boundary component is counted/approx/partial." tag="EMPIRICAL"><HBar items={boundaryBars.map(b=>({label:b.label,value:b.value}))} /></Panel>
-    <Panel title="Grid carbon intensity" desc="Reference electricity carbon-intensity factors (selected high/low regions)." tag="REFERENCE" nobs={(data.grid_carbon||[]).length}><Bar items={carbonTop}/></Panel>
-    <Panel title="Macro indicators over time" desc="World data-centre electricity indicators from macro table (where available)." tag="REFERENCE"><div className="macro-controls"><button className="text-btn" onClick={()=>setLogMacro(v=>!v)}>{logMacro?'Log Y: on':'Log Y: off'}</button></div><LineChart series={macroSeries} xs={macroYears} xlab="Year" ylab="Value" logY={logMacro}/></Panel>
-    <Panel title="Token factor reference" desc="Token energy factors from token_factors table (Wh per million tokens)." tag="REFERENCE" nobs={(data.token_factors||[]).length}><Bar items={(data.token_factors||[]).map((r:R)=>({label:(r.model||r.token_type||r.factor_id||'Factor').slice(0,34),value:n(r.wh_per_million_tokens)})).filter(x=>x.value>0)}/></Panel>
-    <Panel title="Peer-review coverage" desc="Records by source peer-review status (joined from sources metadata)." nobs={rows.length}><Bar items={peerAgg}/></Panel>
-    <Panel title="Model access coverage" desc="Records by model access type reported in estimates." nobs={rows.length}><Bar items={modelAccess}/></Panel>
-    <Panel title="Family min / median / max" desc="Min, median and max selected energy by family (log scale)." nobs={rows.length}><BoxLike items={boxItems}/></Panel>
-    <Panel title="Short-chat evidence by source" desc="Chat-short records; orange marks Jegham-sourced rows when present." nobs={chat.length}><Bar items={chat.sort((a,b)=>a.value-b.value)}/></Panel>
-    <Panel title="Harmonization ratio distribution" desc="Ratio of harmonized/reported energy for records with both values." nobs={ratioVals.length}><Histogram values={ratioVals} bins={10} color="#e9bb77"/></Panel>
-    <Panel title="Tokens vs harmonized energy" desc="Records with numeric token input and harmonized energy (log-log)." nobs={tokenScatter.length}><Scatter items={tokenScatter} xlab="Tokens in (log10)" ylab="Harmonized Wh (log10)"/></Panel>
-    <Panel title="Source-year coverage" desc="Visible records by source publication year." nobs={rows.length}><Bar items={yearAgg.map(x=>({label:x.label,value:x.value}))}/></Panel>
-    <Panel title="Top energy records" desc="Highest selected-metric records in the current filtered view." nobs={Math.min(12,rows.length)}><Bar items={top}/></Panel>
-    <Panel title="Energy equivalents" desc="Reference equivalents used to contextualize Wh values." tag="REFERENCE" nobs={(data.equivalents||[]).length}><Bar items={equiv}/></Panel>
-    <Panel title="Parameters used by calculations" desc="Reference parameters used by the pipeline/scenario calculations." tag="REFERENCE" nobs={(data.parameters||[]).length}><div className="macro-table"><table><thead><tr><th>PARAMETER</th><th>VALUE</th><th>SOURCE</th></tr></thead><tbody>{(data.parameters||[]).map((p:R,i:number)=><tr key={i}><td>{p.parameter}</td><td>{String(p.value)}</td><td>{p.source_id||'?'}</td></tr>)}</tbody></table></div></Panel>
-  </div>
-  <div className="note">Filters apply to empirical charts. Reference panels use curated tables from the TokWatt pipeline. Missing/non-numeric fields are omitted rather than fabricated. This page rebuilds notebook-style figures that map to the dashboard JSON contract; figures requiring unavailable raw fields are represented by closest supported aggregate views.</div>
+  return <div className="content">
+    <div className="page-head">
+      <div className="eyebrow">INTERACTIVE VISUAL LABORATORY | SPEC-DRIVEN CHARTS</div>
+      <h1>Charts & visual analysis.</h1>
+      <p>Every chart uses the shared filter state and shareable URL. Open Controls on any panel to change metric, aggregation, scale, bins, sorting and chart type. Click bars or points to cross-filter the dashboard.</p>
+    </div>
+    <div className="chart-grid">
+      {specs.map(spec => {
+        const state = getState(spec);
+        return <ChartPanel key={spec.id} spec={spec} ctx={{data, rows, allRows, filters, state}} state={state} onChange={(patch: Partial<ChartState>) => patchChartState(spec.id, patch)} onReset={() => resetChartState(spec.id)} onSelect={applySelection}/>;
+      })}
+    </div>
+    <div className="note">URL state saves filters and chart settings. Each panel exports CSV/PNG/SVG/JSON. Reference panels use curated tables; empirical panels use real estimate rows only.</div>
   </div>;
 }
