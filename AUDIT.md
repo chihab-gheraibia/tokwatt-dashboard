@@ -85,8 +85,18 @@ Computed from the currently loaded `dashboard.json`:
 - [x] Added `ChartSpec`/`ChartState`/control drawer foundation.
 - [x] Added URL hash state for filters and chart settings.
 - [x] Added chart CSV/JSON/SVG exports and per-panel explain/warning badges.
-- [x] Add favicon and clear console errors.
-- [x] Restore 20+ chart panels in the new schema-driven system (24 panels).
-- [x] Add cross-filtering, PNG export, global filter bar across routes and persistence.
-- [x] Add unit plus Playwright smoke tests and run them in CI.
-- [ ] Re-audit local and live after deployment.
+- [x] Added favicon and cleared console errors.
+- [x] Restored 20+ chart panels in the new schema-driven system (24 panels).
+- [x] Added cross-filtering, PNG export, global filter bar across routes and persistence.
+- [x] Added unit plus Playwright smoke tests and ran them in CI.
+- [x] Re-audited local and live after deployment.
+
+## Post-deploy verification
+
+- Date: 2026-12-17.
+- Workflow: `Deploy TokWatt Dashboard` run `50055896237`, conclusion `success`.
+- Assets: deployed HTML references `index-C3W39m0H.js` and `index-2F6OtC1x.css`.
+- Routes: all eight routes rendered one `h1` and one global filter bar; `#/charts` and `#/studio` each rendered 24 chart panels; no page-level horizontal overflow at 1440x900 or 390x844.
+- Interaction: family filter changed live counts, hash state was written, Undo restored the prior count, 24 control drawers and PNG buttons were present, and `Ctrl+K` opened the command palette.
+- Golden numbers: root route contains `132 usable of 134`, `91 from JEGHAM2025`, `6.12 orders`, `12 sources`, `19 tasks`, `1.76x` and `15.3x`.
+- Console and network: no console errors and no failed requests on live routes.
