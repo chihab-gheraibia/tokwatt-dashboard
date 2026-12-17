@@ -1,0 +1,365 @@
+{
+  "mobile/": {
+    "h1": "Six orders\nof magnitude.",
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "overflowCount": 0,
+    "overflow": [],
+    "smallTargets": 0,
+    "small": [],
+    "charts": 0,
+    "controls": 10,
+    "console": [
+      "[error] Failed to load resource: the server responded with a status of 404 ()"
+    ],
+    "failedRequests": []
+  },
+  "mobile/explore": {
+    "h1": "Evidence explorer.",
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "overflowCount": 947,
+    "overflow": [
+      {
+        "tag": "TABLE",
+        "cls": "",
+        "right": 917,
+        "left": 17,
+        "w": 900
+      },
+      {
+        "tag": "THEAD",
+        "cls": "",
+        "right": 917,
+        "left": 17,
+        "w": 900
+      },
+      {
+        "tag": "TR",
+        "cls": "",
+        "right": 917,
+        "left": 17,
+        "w": 900
+      },
+      {
+        "tag": "TH",
+        "cls": "",
+        "right": 466,
+        "left": 286,
+        "w": 180
+      },
+      {
+        "tag": "TH",
+        "cls": "",
+        "right": 603,
+        "left": 466,
+        "w": 137
+      },
+      {
+        "tag": "TH",
+        "cls": "",
+        "right": 683,
+        "left": 603,
+        "w": 80
+      },
+      {
+        "tag": "TH",
+        "cls": "",
+        "right": 831,
+        "left": 683,
+        "w": 148
+      },
+      {
+        "tag": "TH",
+        "cls": "",
+        "right": 917,
+        "left": 831,
+        "w": 86
+      }
+    ],
+    "smallTargets": 0,
+    "small": [],
+    "charts": 0,
+    "controls": 3,
+    "console": [],
+    "failedRequests": []
+  },
+  "mobile/charts": {
+    "h1": "Charts & visual analysis.",
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "overflowCount": 88,
+    "overflow": [
+      {
+        "tag": "DIV",
+        "cls": "heat-grid",
+        "right": 432,
+        "left": 32,
+        "w": 400
+      },
+      {
+        "tag": "B",
+        "cls": "",
+        "right": 407,
+        "left": 355,
+        "w": 52
+      },
+      {
+        "tag": "B",
+        "cls": "",
+        "right": 463,
+        "left": 411,
+        "w": 52
+      },
+      {
+        "tag": "B",
+        "cls": "",
+        "right": 519,
+        "left": 467,
+        "w": 52
+      },
+      {
+        "tag": "B",
+        "cls": "",
+        "right": 575,
+        "left": 523,
+        "w": 52
+      },
+      {
+        "tag": "SPAN",
+        "cls": "",
+        "right": 407,
+        "left": 355,
+        "w": 52
+      },
+      {
+        "tag": "SPAN",
+        "cls": "",
+        "right": 463,
+        "left": 411,
+        "w": 52
+      },
+      {
+        "tag": "SPAN",
+        "cls": "",
+        "right": 519,
+        "left": 467,
+        "w": 52
+      }
+    ],
+    "smallTargets": 0,
+    "small": [],
+    "charts": 24,
+    "controls": 6,
+    "console": [
+      "[error] Error: <path> attribute d: Expected number, \"M60 12V{H}\".",
+      "[error] Error: <path> attribute d: Expected number, \"M60 12V{H}\".",
+      "[error] Error: <path> attribute d: Expected number, \"M60 12V{H}\"."
+    ],
+    "failedRequests": []
+  },
+  "mobile/simulator": {
+    "h1": "Scale-up simulator.",
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "overflowCount": 0,
+    "overflow": [],
+    "smallTargets": 2,
+    "small": [
+      {
+        "tag": "INPUT",
+        "text": "",
+        "w": 312,
+        "h": 16
+      },
+      {
+        "tag": "INPUT",
+        "text": "",
+        "w": 312,
+        "h": 16
+      }
+    ],
+    "charts": 0,
+    "controls": 3,
+    "console": [],
+    "failedRequests": []
+  },
+  "mobile/carbon": {
+    "h1": "Same task. Different grid.",
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "overflowCount": 0,
+    "overflow": [],
+    "smallTargets": 0,
+    "small": [],
+    "charts": 0,
+    "controls": 3,
+    "console": [],
+    "failedRequests": []
+  },
+  "mobile/data": {
+    "h1": "Data & methods.",
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "overflowCount": 0,
+    "overflow": [],
+    "smallTargets": 0,
+    "small": [],
+    "charts": 0,
+    "controls": 0,
+    "console": [],
+    "failedRequests": []
+  },
+  "desktop/": {
+    "h1": "Six orders\nof magnitude.",
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "overflowCount": 0,
+    "overflow": [],
+    "smallTargets": 0,
+    "small": [],
+    "charts": 0,
+    "controls": 10,
+    "console": [],
+    "failedRequests": []
+  },
+  "desktop/explore": {
+    "h1": "Evidence explorer.",
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "overflowCount": 0,
+    "overflow": [],
+    "smallTargets": 0,
+    "small": [],
+    "charts": 0,
+    "controls": 3,
+    "console": [],
+    "failedRequests": []
+  },
+  "desktop/charts": {
+    "h1": "Charts & visual analysis.",
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "overflowCount": 15,
+    "overflow": [
+      {
+        "tag": "TABLE",
+        "cls": "",
+        "right": 1768,
+        "left": 868,
+        "w": 900
+      },
+      {
+        "tag": "THEAD",
+        "cls": "",
+        "right": 1768,
+        "left": 868,
+        "w": 900
+      },
+      {
+        "tag": "TR",
+        "cls": "",
+        "right": 1768,
+        "left": 868,
+        "w": 900
+      },
+      {
+        "tag": "TH",
+        "cls": "",
+        "right": 1768,
+        "left": 1396,
+        "w": 372
+      },
+      {
+        "tag": "TBODY",
+        "cls": "",
+        "right": 1768,
+        "left": 868,
+        "w": 900
+      },
+      {
+        "tag": "TR",
+        "cls": "",
+        "right": 1768,
+        "left": 868,
+        "w": 900
+      },
+      {
+        "tag": "TD",
+        "cls": "",
+        "right": 1768,
+        "left": 1396,
+        "w": 372
+      },
+      {
+        "tag": "TR",
+        "cls": "",
+        "right": 1768,
+        "left": 868,
+        "w": 900
+      }
+    ],
+    "smallTargets": 0,
+    "small": [],
+    "charts": 24,
+    "controls": 6,
+    "console": [
+      "[error] Error: <path> attribute d: Expected number, \"M60 12V{H}\".",
+      "[error] Error: <path> attribute d: Expected number, \"M60 12V{H}\".",
+      "[error] Error: <path> attribute d: Expected number, \"M60 12V{H}\"."
+    ],
+    "failedRequests": []
+  },
+  "desktop/simulator": {
+    "h1": "Scale-up simulator.",
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "overflowCount": 0,
+    "overflow": [],
+    "smallTargets": 2,
+    "small": [
+      {
+        "tag": "INPUT",
+        "text": "",
+        "w": 500,
+        "h": 16
+      },
+      {
+        "tag": "INPUT",
+        "text": "",
+        "w": 500,
+        "h": 16
+      }
+    ],
+    "charts": 0,
+    "controls": 3,
+    "console": [],
+    "failedRequests": []
+  },
+  "desktop/carbon": {
+    "h1": "Same task. Different grid.",
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "overflowCount": 0,
+    "overflow": [],
+    "smallTargets": 0,
+    "small": [],
+    "charts": 0,
+    "controls": 3,
+    "console": [],
+    "failedRequests": []
+  },
+  "desktop/data": {
+    "h1": "Data & methods.",
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "overflowCount": 0,
+    "overflow": [],
+    "smallTargets": 0,
+    "small": [],
+    "charts": 0,
+    "controls": 0,
+    "console": [],
+    "failedRequests": []
+  }
+}

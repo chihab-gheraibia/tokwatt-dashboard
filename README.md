@@ -31,14 +31,36 @@ flowchart LR
 ```
 
 ## Routes
+See `ROUTES.md` for the complete route map.
 - `#/` — Story and logarithmic reference-range plot.
 - `#/explore` — Search/filter published estimates, inspect source metadata and export filtered CSV.
+- `#/charts` / `#/studio` — 24 schema-driven interactive charts with shared filters, controls, cross-filtering and exports.
+- `#/stats` — Descriptive statistics recomputed from the shared filter state.
 - `#/simulator` — Population-scale energy, power and annual electricity scenarios with reference ranges.
 - `#/carbon` — Operational emissions comparison across electricity grids.
 - `#/data` — Data layers, source tables and audit information.
 
+## Interactive controls
+- Global filters are shared across routes and encoded into the URL hash; localStorage keeps the last state.
+- `Ctrl+K` / `Cmd+K` opens the command palette.
+- Each chart panel has a Controls drawer, explain box, layer/n badges, warnings, cross-filter clicks and CSV/PNG/SVG/JSON export.
+- Undo/redo, reset and share-link actions are available in the global filter bar.
+
+## Testing
+```bash
+python -m pytest -q tests/test_contracts.py
+cd web
+npm test
+npm run typecheck
+npm run build
+cd ..
+python -m playwright install chromium
+python -m pytest -q tests/test_ui_smoke.py
+```
+On Windows without Playwright's bundled Chromium, set `TOKWATT_CHROMIUM_EXECUTABLE` to an installed Edge/Chrome executable before running the UI smoke tests.
+
 ## Deployment
-The GitHub Actions workflow fetches the upstream tables, runs Python tests, installs frontend dependencies, builds the static site and deploys to GitHub Pages. Configure the repository's Pages source as **GitHub Actions**. See `PUSH_TO_GITHUB.md` for the exact repository commands.
+The GitHub Actions workflow fetches the upstream tables, runs Python contract tests, installs frontend dependencies, runs Vitest, typechecks, builds, installs Chromium, runs Playwright UI smoke tests, then deploys to GitHub Pages. Configure the repository's Pages source as **GitHub Actions**. See `PUSH_TO_GITHUB.md` for the exact repository commands.
 
 ## Credits and attribution
 TokWatt dataset v0.1.0 by Abderaouf Bahi, released under CC BY 4.0. Grid-carbon data is attributed to Our World in Data / Ember as identified in the upstream dataset. Dashboard code is MIT-licensed. Third-party benchmark values retain their original source terms and should be cited at point of use.

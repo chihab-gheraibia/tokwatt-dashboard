@@ -1,0 +1,538 @@
+[
+  {
+    "route": "#/",
+    "viewport": "desktop",
+    "status": 200,
+    "screenshot": "web/screenshots/audit-root-desktop.png",
+    "h1": "Six orders\nof magnitude.",
+    "charts": 2,
+    "controls": [
+      {
+        "tag": "a",
+        "type": "",
+        "text": "Explore the evidence ↗"
+      },
+      {
+        "tag": "a",
+        "type": "",
+        "text": "Project repository ↗"
+      },
+      {
+        "tag": "button",
+        "type": "submit",
+        "text": "01\nThe span\nOne universal number cannot describe radically different workloads. "
+      },
+      {
+        "tag": "button",
+        "type": "submit",
+        "text": "02\nThe chat paradox\nA wide pooled range can hide differences in model scale and "
+      },
+      {
+        "tag": "button",
+        "type": "submit",
+        "text": "03\nWho is speaking?\nEstimate count is not the same as independent evidence. Sour"
+      },
+      {
+        "tag": "button",
+        "type": "submit",
+        "text": "04\nWhat is counted?\nAccelerator energy, host energy, idle capacity, facility ove"
+      },
+      {
+        "tag": "button",
+        "type": "submit",
+        "text": "05\nWhere it runs\nOperational carbon depends on both energy use and the carbon in"
+      },
+      {
+        "tag": "button",
+        "type": "submit",
+        "text": "06\nWhat it means at scale\nPopulation-scale calculations are conditional stress t"
+      },
+      {
+        "tag": "button",
+        "type": "submit",
+        "text": "07\nUnder the hood\nToken counts, latency and energy are related, but task definit"
+      },
+      {
+        "tag": "button",
+        "type": "submit",
+        "text": "08\nWhat we can conclude\nThe evidence supports careful comparison, not a universa"
+      },
+      {
+        "tag": "button",
+        "type": "submit",
+        "text": "← Previous"
+      },
+      {
+        "tag": "button",
+        "type": "submit",
+        "text": "Next chapter →"
+      }
+    ],
+    "badges": [
+      "EMPIRICAL",
+      "EMPIRICAL",
+      "REFERENCE",
+      "REFERENCE",
+      "EMPIRICAL"
+    ],
+    "text": "T\nTOKWATT\nENERGY INTELLIGENCE\n◈\nStory\n⌁\nEvidence\n▥\nCharts\n↗\nScale-up\n◎\nCarbon\n⌘\nMethods\n STATIC RESEARCH BUILD\nv0.1.0 · DATA-AWARE\nRESEARCH / STORY\nBADJI MOKHTAR–ANNABA UNIVERSITY\nTW\n A BOUNDARY-AWARE INVESTIGATION\nSix orders\nof magnitude.\n\nHow much electricity does one AI request use? The honest answer depends on what the request does, what the system counts, and where the workload runs.\n\nExplore the evidence ↗\nProject repository ↗\n01 — 08 CHAPTERS\n~12 MIN READ\nDATASET v0.1.0\nWh\nENERGY / REQUEST\nTEXT\nIMAGE\nAGENTIC\nTHE ENERGY LANDSCAPE LOG SCALE\nValid estimates\nEMPIRICAL\n132records\nSource studies\nEMPIRICAL\n22sources\nTask definitions\nREFERENCE\n20tasks\nGrid profiles\nREFERENCE\n220regions\nTHE INVESTIGATION\nFollow the evidence.\n01 / STORY\n01\nThe span\nOne universal number cannot describe radically different workloads. The observed range stretches across multiple orders of magnitude.\n↗\n02\nThe chat paradox\nA wide pooled range can hide differences in model scale and deployment. Matched comparisons are more informative.\n↗\n03\nWho is speaking?\nEstimate count is not the same as independent evidence. Source concentration changes how confidently results generalise.\n↗\n04\nWhat is counted?\nAccelerator energy, host energy, idle capacity, facility overhead and embodied impacts are different system boundaries.\n↗\n05\nWhere it runs\nOperational carbon depends on both energy use and the carbon intensity of the electricity supply.\n↗\n06\nWhat it means at scale\nPopulation-scale calculations are conditional stress tests, not forecasts.\n↗\n07\nUnder the hood\nToken counts, latency and energy are related, but task definitions and model assumptions can confound pooled correlations.\n↗\n08\nWhat we can conclude\nThe evidence supports careful comparison, not a universal energy-per-prompt claim. Limits and uncertainty remain visible.\n↗\nCHAPTER 01\nEMPIRICAL\nThe span\n\nOne universal number cannot describe radically different workloads. The observed range stretches across multiple orders of magnitude.\n\n0.001 Wh\n1 Wh\n1,000 Wh\n10,000 Wh\nText classification\n0,002\nExtractive question answering\n0,003\nMasked language modelling\n0,003\nToken classification\n0,005\nImage classification\n0,008\nObject detection\n0,043\nShort text generation (10 tokens)\n0,053\nSummarization\n0,055\nImage captioning\n0,071\nShort chat answer\n0,34\nGenerate one image\n1,223\nLonger chat answer\n2,33\nChat over a long document\n2,875\nReasoning answer\n4,742\nVery long input\n40\nGenerate one short video\n123,7\nOne task delegated to an AI agent\n150\nOne coding-agent session\n320,5\nOne developer-day of coding agents\n2 150\nReference range\nCentral reference\nPublished estimate\n← Previous\nNext chapter →\n“\nTHE CENTRAL ARGUMENT\nEnergy is not a property of “AI”.\n\nIt is a property of a workload, a model and deployment, a measurement boundary, and an electricity system.\n\nTokWatt research dashboard · Data v0.1.0 · Built for academic exploration",
+    "console": [
+      "[error]Failed to load resource: the server responded with a status of 404 ()"
+    ],
+    "requestFails": []
+  },
+  {
+    "route": "#/explore",
+    "viewport": "desktop",
+    "status": null,
+    "screenshot": "web/screenshots/audit-explore-desktop.png",
+    "h1": "Evidence explorer.",
+    "charts": 1,
+    "controls": [
+      {
+        "tag": "input",
+        "type": "text",
+        "text": "Search model, task, source or estimate ID…"
+      },
+      {
+        "tag": "select",
+        "type": "select-one",
+        "text": "All families\nagentic\nclassic\nimage\ntext\nvideo"
+      },
+      {
+        "tag": "button",
+        "type": "submit",
+        "text": "↓ Export CSV"
+      }
+    ],
+    "badges": [
+      "EMPIRICAL",
+      "EMPIRICAL",
+      "EMPIRICAL",
+      "EMPIRICAL",
+      "EMPIRICAL",
+      "EMPIRICAL",
+      "EMPIRICAL",
+      "EMPIRICAL",
+      "EMPIRICAL",
+      "EMPIRICAL",
+      "EMPIRICAL",
+      "EMPIRICAL",
+      "EMPIRICAL",
+      "EMPIRICAL",
+      "EMPIRICAL",
+      "EMPIRICAL",
+      "EMPIRICAL",
+      "EMPIRICAL",
+      "EMPIRICAL",
+      "EMPIRICAL",
+      "EMPIRICAL",
+      "EMPIRICAL",
+      "EMPIRICAL",
+      "EMPIRICAL",
+      "EMPIRICAL",
+      "EMPIRICAL",
+      "EMPIRICAL",
+      "EMPIRICAL",
+      "EMPIRICAL",
+      "EMPIRICAL"
+    ],
+    "text": "T\nTOKWATT\nENERGY INTELLIGENCE\n◈\nStory\n⌁\nEvidence\n▥\nCharts\n↗\nScale-up\n◎\nCarbon\n⌘\nMethods\n STATIC RESEARCH BUILD\nv0.1.0 · DATA-AWARE\nRESEARCH / EVIDENCE\nBADJI MOKHTAR–ANNABA UNIVERSITY\nTW\nINTERACTIVE DATASET\nEvidence explorer.\n\nInspect published estimates, trace each record to its source, and compare the tasks and system boundaries behind the numbers.\n\nAll families\nagentic\nclassic\nimage\ntext\nvideo\n134 / 134 records\n↓ Export CSV\nESTIMATE\tTASK\tFAMILY\tMODEL\tSOURCE\tENERGY\tMETHOD\tLAYER\nTWE0001\tchat_short\tTEXT\tGemini Apps (models serving the median prompt)\tGoogle 2025\t0,24 Wh\tmeasured\tEMPIRICAL\nTWE0002\tchat_short\tTEXT\tGemini Apps (models serving the median prompt)\tGoogle 2025\t0,1 Wh\tmeasured\tEMPIRICAL\nTWE0003\tchat_short\tTEXT\tChatGPT (default model at the time)\tAltman 2025\t0,34 Wh\tdisclosed\tEMPIRICAL\nTWE0004\tchat_short\tTEXT\tGPT-4o (assumed ~100B active parameters)\tEpoch AI 2025\t0,3 Wh\tmodeled\tEMPIRICAL\nTWE0005\tlong_document\tTEXT\tGPT-4o (assumed)\tEpoch AI 2025\t2,5 Wh\tmodeled\tEMPIRICAL\nTWE0006\tvery_long_input\tTEXT\tGPT-4o (assumed)\tEpoch AI 2025\t40 Wh\tmodeled\tEMPIRICAL\nTWE0007\tchat_short\tTEXT\tFrontier-scale open models (modeled)\tOviedo et al. 2026\t0,31 Wh\tmodeled\tEMPIRICAL\nTWE0008\tchat_reasoning\tTEXT\tFrontier-scale open models (modeled)\tOviedo et al. 2026\t3,91 Wh\tmodeled\tEMPIRICAL\nTWE0009\tchat_short\tTEXT\tLlama 3.1 405B\tML.ENERGY Benchmark\t0,21 Wh\tmeasured\tEMPIRICAL\nTWE0010\tchat_short\tTEXT\tMixtral 8x22B\tML.ENERGY Benchmark\t0,18 Wh\tmeasured\tEMPIRICAL\nTWE0011\tchat_short\tTEXT\tGPT-4.1\tJegham et al. 2025\t0,871 Wh\tmodeled\tEMPIRICAL\nTWE0012\tchat_medium\tTEXT\tGPT-4.1\tJegham et al. 2025\t3,161 Wh\tmodeled\tEMPIRICAL\nTWE0013\tlong_document\tTEXT\tGPT-4.1\tJegham et al. 2025\t4,833 Wh\tmodeled\tEMPIRICAL\nTWE0014\tchat_short\tTEXT\tGPT-4.1 mini\tJegham et al. 2025\t0,45 Wh\tmodeled\tEMPIRICAL\nTWE0015\tchat_medium\tTEXT\tGPT-4.1 mini\tJegham et al. 2025\t1,545 Wh\tmodeled\tEMPIRICAL\nTWE0016\tlong_document\tTEXT\tGPT-4.1 mini\tJegham et al. 2025\t2,122 Wh\tmodeled\tEMPIRICAL\nTWE0017\tchat_short\tTEXT\tGPT-4.1 nano\tJegham et al. 2025\t0,207 Wh\tmodeled\tEMPIRICAL\nTWE0018\tchat_medium\tTEXT\tGPT-4.1 nano\tJegham et al. 2025\t0,575 Wh\tmodeled\tEMPIRICAL\nTWE0019\tlong_document\tTEXT\tGPT-4.1 nano\tJegham et al. 2025\t0,827 Wh\tmodeled\tEMPIRICAL\nTWE0020\tchat_reasoning\tTEXT\to4-mini (high)\tJegham et al. 2025\t3,649 Wh\tmodeled\tEMPIRICAL\nTWE0021\tchat_reasoning\tTEXT\to4-mini (high)\tJegham et al. 2025\t7,38 Wh\tmodeled\tEMPIRICAL\nTWE0022\tchat_reasoning\tTEXT\to4-mini (high)\tJegham et al. 2025\t7,237 Wh\tmodeled\tEMPIRICAL\nTWE0023\tchat_reasoning\tTEXT\to3\tJegham et al. 2025\t1,177 Wh\tmodeled\tEMPIRICAL\nTWE0024\tchat_reasoning\tTEXT\to3\tJegham et al. 2025\t5,153 Wh\tmodeled\tEMPIRICAL\nTWE0025\tchat_reasoning\tTEXT\to3\tJegham et al. 2025\t12,222 Wh\tmodeled\tEMPIRICAL\nTWE0026\tchat_reasoning\tTEXT\to3-mini (high)\tJegham et al. 2025\t3,012 Wh\tmodeled\tEMPIRICAL\nTWE0027\tchat_reasoning\tTEXT\to3-mini (high)\tJegham et al. 2025\t6,865 Wh\tmodeled\tEMPIRICAL\nTWE0028\tchat_reasoning\tTEXT\to3-mini (high)\tJegham et al. 2025\t5,389 Wh\tmodeled\tEMPIRICAL\nTWE0029\tchat_reasoning\tTEXT\to3-mini\tJegham et al. 2025\t0,674 Wh\tmodeled\tEMPIRICAL\nTWE0030\tchat_reasoning\tTEXT\to3-mini\tJegham et al. 2025\t2,423 Wh\tmodeled\tEMPIRICAL\nTWE0031\tchat_reasoning\tTEXT\to3-mini\tJegham et al. 2025\t3,525 Wh\tmodeled\tEMPIRICAL\nTWE0032\tchat_reasoning\tTEXT\to1\tJegham et al. 2025\t2,268 Wh\tmodeled\tEMPIRICAL\nTWE0033\tchat_reasoning\tTEXT\to1\tJegham et al. 2025\t4,047 Wh\tmodeled\tEMPIRICAL\nTWE0034\tchat_reasoning\tTEXT\to1\tJegham et al. 2025\t6,181 Wh\tmodeled\tEMPIRICAL\nTWE0035\tchat_reasoning\tTEXT\to1-mini\tJegham et al. 2025\t0,535 Wh\tmodeled\tEMPIRICAL\nTWE0036\tchat_reasoning\tTEXT\to1-mini\tJegham et al. 2025\t1,547 Wh\tmodeled\tEMPIRICAL\nTWE0037\tchat_reasoning\tTEXT\to1-mini\tJegham et al. 2025\t2,317 Wh\tmodeled\tEMPIRICAL\nTWE0038\tchat_short\tTEXT\tGPT-4o (Mar '25)\tJegham et al. 2025\t0,423 Wh\tmodeled\tEMPIRICAL\nTWE0039\tchat_medium\tTEXT\tGPT-4o (Mar '25)\tJegham et al. 2025\t1,215 Wh\tmodeled\tEMPIRICAL\nTWE0040\tlong_document\tTEXT\tGPT-4o (Mar '25)\tJegham et al. 2025\t2,875 Wh\tmodeled\tEMPIRICAL\nTWE0041\tchat_short\tTEXT\tGPT-4o mini\tJegham et al. 2025\t0,577 Wh\tmodeled\tEMPIRICAL\nTWE0042\tchat_medium\tTEXT\tGPT-4o mini\tJegham et al. 2025\t1,897 Wh\tmodeled\tEMPIRICAL\nTWE0043\tlong_document\tTEXT\tGPT-4o mini\tJegham et al. 2025\t3,098 Wh\tmodeled\tEMPIRICAL\nTWE0044\tchat_short\tTEXT\tGPT-4 Turbo\tJegham et al. 2025\t1,699 Wh\tmodeled\tEMPIRICAL\nTWE0045\tchat_medium\tTEXT\tGPT-4 Turbo\tJegham et al. 2025\t5,94 Wh\tmodeled\tEMPIRICAL\nTWE0046\tlong_document\tTEXT\tGPT-4 Turbo\tJegham et al. 2025\t9,877 Wh\tmodeled\tEMPIRICAL\nTWE0047\tchat_short\tTEXT\tGPT-4\tJegham et al. 2025\t1,797 Wh\tmodeled\tEMPIRICAL\nTWE0048\tchat_medium\tTEXT\tGPT-4\tJegham et al. 2025\t6,925 Wh\tmodeled\tEMPIRICAL\nTWE0049\tchat_reasoning\tTEXT\tDeepSeek-R1\tJegham et al. 2025\t19,251 Wh\tmodeled\tEMPIRICAL\nTWE0050\tchat_reasoning\tTEXT\tDeepSeek-R1\tJegham et al. 2025\t24,596 Wh\tmodeled\tEMPIRICAL\nTWE0051\tchat_reasoning\tTEXT\tDeepSeek-R1\tJegham et al. 2025\t29,078 Wh\tmodeled\tEMPIRICAL\nTWE0052\tchat_short\tTEXT\tDeepSeek-V3\tJegham et al. 2025\t2,777 Wh\tmodeled\tEMPIRICAL\nTWE0053\tchat_medium\tTEXT\tDeepSeek-V3\tJegham et a",
+    "console": [],
+    "requestFails": []
+  },
+  {
+    "route": "#/charts",
+    "viewport": "desktop",
+    "status": null,
+    "screenshot": "web/screenshots/audit-charts-desktop.png",
+    "h1": "Charts & visual analysis.",
+    "charts": 30,
+    "controls": [
+      {
+        "tag": "select",
+        "type": "select-one",
+        "text": "All families\nagentic\nclassic\nimage\ntext\nvideo"
+      },
+      {
+        "tag": "select",
+        "type": "select-one",
+        "text": "All tasks\nagentic_coding_day\nagentic_coding_session\nagentic_task\nai_search_query"
+      },
+      {
+        "tag": "select",
+        "type": "select-one",
+        "text": "All methods\ndisclosed\nestimated_from_tokens\nlca\nmeasured\nmeasured_gpu_x2_heurist"
+      },
+      {
+        "tag": "select",
+        "type": "select-one",
+        "text": "All sources\nAltman 2025\nCouch 2026\nEpoch AI 2025\nGoogle 2025\nHausfather 2026\nHug"
+      },
+      {
+        "tag": "select",
+        "type": "select-one",
+        "text": "Harmonized energy (Wh)\nReported energy (Wh)"
+      },
+      {
+        "tag": "button",
+        "type": "submit",
+        "text": "Log Y: on"
+      }
+    ],
+    "badges": [],
+    "text": "T\nTOKWATT\nENERGY INTELLIGENCE\n◈\nStory\n⌁\nEvidence\n▥\nCharts\n↗\nScale-up\n◎\nCarbon\n⌘\nMethods\n STATIC RESEARCH BUILD\nv0.1.0 · DATA-AWARE\nRESEARCH / CHARTS\nBADJI MOKHTAR–ANNABA UNIVERSITY\nTW\nINTERACTIVE VISUAL LABORATORY ? NOTEBOOK FIGURES REBUILT\nCharts & visual analysis.\n\nExplore TokWatt evidence through linked filters. Empirical charts recompute from the generated dataset; reference/scenario panels stay explicitly labelled.\n\nWORKLOAD FAMILY\nAll families\nagentic\nclassic\nimage\ntext\nvideo\nTASK\nAll tasks\nagentic_coding_day\nagentic_coding_session\nagentic_task\nai_search_query\nchat_medium\nchat_reasoning\nchat_short\nextractive_qa\nimage_captioning\nimage_classification\nimage_generation\nlong_document\nmasked_lm\nobject_detection\nsummarization\ntext_classification\ntext_generation_10tok\ntoken_classification\nvery_long_input\nvideo_generation\nMETHOD\nAll methods\ndisclosed\nestimated_from_tokens\nlca\nmeasured\nmeasured_gpu_x2_heuristic\nmodeled\nsecondary_report\nSOURCE\nAll sources\nAltman 2025\nCouch 2026\nEpoch AI 2025\nGoogle 2025\nHausfather 2026\nHugging Face video benchmark 2025\nJegham et al. 2025\nLuccioni et al. 2024\nMIT Technology Review 2025\nML.ENERGY Benchmark\nMistral AI 2025\nOviedo et al. 2026\nde Vries 2023\nENERGY METRIC\nHarmonized energy (Wh)\nReported energy (Wh)\n132\nRECORDS IN VIEW\nREFERENCE ? n=19 ? VISUAL ANALYSIS\nEnergy ladder by task\n\nReference central/low/high ranges by task, sorted by central value (log scale).\n\nText classification\n0\nExtractive question answering\n0\nMasked language modelling\n0\nToken classification\n0\nImage classification\n0,01\nObject detection\n0,04\nShort text generation (10 tokens)\n0,05\nSummarization\n0,06\nImage captioning\n0,07\nShort chat answer\n0,34\nGenerate one image\n1,22\nLonger chat answer\n2,33\nChat over a long document\n2,88\nReasoning answer\n4,74\nVery long input\n40\nGenerate one short video\n123,7\nOne task delegated to an AI agent\n150\nOne coding-agent session\n320,5\nOne developer-day of coding agents\n2 150\nEMPIRICAL ? n=132 ? VISUAL ANALYSIS\nEnergy distribution (log bins)\n\nDistribution of positive selected energy measurements on a log10 scale.\n\n0,002\n0,006\n0,017\n0\n0,1\n0,3\n1\n2,6\n7,1\n19,5\n53,4\n146,2\n400,3\n1 095,9\nEMPIRICAL ? n=132 ? VISUAL ANALYSIS\nMean energy by task\n\nArithmetic mean of selected metric. Tasks with no matching records are omitted.\n\nagentic_coding_day\n2 150\nagentic_coding_session\n366,67\nagentic_task\n150\nvideo_generation\n136,96\nvery_long_input\n40\nchat_reasoning\n8,05\nlong_document\n6\nchat_medium\n3\nimage_generation\n1,67\nchat_short\n0,81\nimage_captioning\n0,07\nsummarization\n0,06\ntext_generation_10tok\n0,05\nobject_detection\n0,04\nimage_classification\n0,01\ntoken_classification\n0\nextractive_qa\n0\nmasked_lm\n0\ntext_classification\n0\nEMPIRICAL ? n=132 ? VISUAL ANALYSIS\nMedian energy by task\n\nMedian of selected metric; more robust to extreme high-energy records.\n\nagentic_coding_day\n2 150\nagentic_coding_session\n459\nagentic_task\n150\nvery_long_input\n40\nvideo_generation\n29,3\nchat_reasoning\n4,33\nlong_document\n3,4\nchat_medium\n2,33\nimage_generation\n1,37\nchat_short\n0,45\nimage_captioning\n0,07\nsummarization\n0,06\ntext_generation_10tok\n0,05\nobject_detection\n0,04\nimage_classification\n0,01\ntoken_classification\n0\nextractive_qa\n0\nmasked_lm\n0\ntext_classification\n0\nEMPIRICAL ? n=134 ? VISUAL ANALYSIS\nEvidence concentration\n\nNumber of visible records contributed by each source (top 12).\n\nJegham et al. 2025\n91\nLuccioni et al. 2024\n11\nHugging Face video benchmark 2025\n7\nMIT Technology Review 2025\n6\nHausfather 2026\n4\nEpoch AI 2025\n3\nGoogle 2025\n2\nOviedo et al. 2026\n2\nML.ENERGY Benchmark\n2\nde Vries 2023\n2\nCouch 2026\n2\nAltman 2025\n1\nEMPIRICAL ? n=134 ? VISUAL ANALYSIS\nFamily coverage\n\nCount of records by task family under current filters.\n\nagentic\n6\nclassic\n9\nimage\n4\ntext\n106\nvideo\n9\nEMPIRICAL ? n=134 ? VISUAL ANALYSIS\nReported vs harmonized energy\n\nEach point is a record with both numeric values. Axes are log10.\n\n0\n0\n0,055\n12,8\n3 000\n0\n0\n0,055\n12,8\n3 000\nReported Wh (log10)\nHarmonized Wh (log10)\nREFERENCE ? VISUAL ANALYSIS\nTask ? grid operational emissions\n\nReference calculation: central Wh / 1000 ? grid gCO2e/kWh = gCO2e per task.\n\nAfghanistan\nAlbania\nAlgeria\nAmerican Samoa\nAngola\nAntigua and Barbuda\nArgentina\nArmenia\nagentic_coding_day\n282,3\n54,2\n1 360,7\n1 313,9\n398,6\n1 278,4\n743,9\n455,6\nagentic_coding_session\n42,1\n8,1\n202,8\n195,9\n59,4\n190,6\n110,9\n67,9\nagentic_task\n19,7\n3,8\n94,9\n91,7\n27,8\n89,2\n51,9\n31,8\nai_search_query\n?\n?\n?\n?\n?\n?\n?\n?\nchat_medium\n0,31\n0,06\n1,5\n1,4\n0,43\n1,4\n0,81\n0,49\nchat_reasoning\n0,62\n0,12\n3\n2,9\n0,88\n2,8\n1,6\n1\nchat_short\n0,04\n0,01\n0,22\n0,21\n0,06\n0,2\n0,12\n0,07\nextractive_qa\n0\n0\n0\n0\n0\n0\n0\n0\nimage_captioning\n0,01\n0\n0,05\n0,04\n0,01\n0,04\n0,02\n0,02\nimage_classification\n0\n0\n0,01\n0\n0\n0\n0\n0\nimage_generation\n0,16\n0,03\n0,77\n0,75\n0,23\n0,73\n0,42\n0,26\nlong_document\n0,38\n0,07\n1,8\n1,8\n0,53\n1,7\n0,99\n0,61\nmasked_lm\n0\n0\n0\n0\n0\n0\n0\n0\nobject_detection\n0,01\n0\n0,03\n0,03\n0,01\n0,03\n0,01\n0,01\nREFERENCE ? n=19 ? VISUAL ANALYSIS\nTask reference ranges (central)\n\nCurated central reference values by task from task_defaults.\n\nOne developer-day of coding",
+    "console": [
+      "[error]Error: <path> attribute d: Expected number, \"M60 12V{H}\"."
+    ],
+    "requestFails": []
+  },
+  {
+    "route": "#/simulator",
+    "viewport": "desktop",
+    "status": null,
+    "screenshot": "web/screenshots/audit-simulator-desktop.png",
+    "h1": "Scale-up simulator.",
+    "charts": 1,
+    "controls": [
+      {
+        "tag": "select",
+        "type": "select-one",
+        "text": "Short chat answer\nLonger chat answer\nReasoning answer\nChat over a long document\n"
+      },
+      {
+        "tag": "input",
+        "type": "range",
+        "text": "5"
+      },
+      {
+        "tag": "input",
+        "type": "range",
+        "text": "100000000"
+      }
+    ],
+    "badges": [
+      "SCENARIO",
+      "SCENARIO"
+    ],
+    "text": "T\nTOKWATT\nENERGY INTELLIGENCE\n◈\nStory\n⌁\nEvidence\n▥\nCharts\n↗\nScale-up\n◎\nCarbon\n⌘\nMethods\n STATIC RESEARCH BUILD\nv0.1.0 · DATA-AWARE\nRESEARCH / SCALE-UP\nBADJI MOKHTAR–ANNABA UNIVERSITY\nTW\nSCENARIO LABORATORY\nScale-up simulator.\n\nTranslate a daily AI-use profile into energy and average power. Every output is conditional on the selected assumptions.\n\nSCENARIO INPUTS\nSCENARIO\nTask profile\nShort chat answer\nLonger chat answer\nReasoning answer\nChat over a long document\nVery long input\nOne task delegated to an AI agent\nOne coding-agent session\nOne developer-day of coding agents\nGenerate one image\nGenerate one short video\nText classification\nExtractive question answering\nMasked language modelling\nToken classification\nImage classification\nObject detection\nShort text generation (10 tokens)\nSummarization\nImage captioning\nRequests per person / day\n5\nPopulation\n100 million\nAssumes a constant task reference value and uniform daily activity. This is not an adoption forecast and excludes network, training, idle and embodied impacts.\nMODEL OUTPUTS\nSCENARIO\nDaily energy\n1,7 Wh / person\nAverage power\n0,007 GW\nAnnual electricity (central)\n0,06 TWh\nAnnual reference range\n0,03–0,18 TWh\nAverage power range\n0,003–0,021 GW\nTask reference (central)\n0.34 Wh\nReference range / person / day\n0,8–4,95 Wh\nP [GW] = users × Wh/person/day ÷ 24 ÷ 10⁹\nTokWatt research dashboard · Data v0.1.0 · Built for academic exploration",
+    "console": [],
+    "requestFails": []
+  },
+  {
+    "route": "#/carbon",
+    "viewport": "desktop",
+    "status": null,
+    "screenshot": "web/screenshots/audit-carbon-desktop.png",
+    "h1": "Same task. Different grid.",
+    "charts": 1,
+    "controls": [
+      {
+        "tag": "select",
+        "type": "select-one",
+        "text": "Short chat answer\nLonger chat answer\nReasoning answer\nChat over a long document\n"
+      },
+      {
+        "tag": "select",
+        "type": "select-one",
+        "text": "Afghanistan\nAlbania\nAlgeria\nAmerican Samoa\nAngola\nAntigua and Barbuda\nArgentina\n"
+      },
+      {
+        "tag": "select",
+        "type": "select-one",
+        "text": "Afghanistan\nAlbania\nAlgeria\nAmerican Samoa\nAngola\nAntigua and Barbuda\nArgentina\n"
+      }
+    ],
+    "badges": [
+      "REFERENCE"
+    ],
+    "text": "T\nTOKWATT\nENERGY INTELLIGENCE\n◈\nStory\n⌁\nEvidence\n▥\nCharts\n↗\nScale-up\n◎\nCarbon\n⌘\nMethods\n STATIC RESEARCH BUILD\nv0.1.0 · DATA-AWARE\nRESEARCH / CARBON\nBADJI MOKHTAR–ANNABA UNIVERSITY\nTW\nELECTRICITY SYSTEMS\nSame task. Different grid.\n\nOperational emissions are calculated by multiplying task electricity by the carbon intensity of the electricity system serving the workload.\n\nGRID COMPARISON\nREFERENCE\nTask\nShort chat answer\nLonger chat answer\nReasoning answer\nChat over a long document\nVery long input\nOne task delegated to an AI agent\nOne coding-agent session\nOne developer-day of coding agents\nGenerate one image\nGenerate one short video\nText classification\nExtractive question answering\nMasked language modelling\nToken classification\nImage classification\nObject detection\nShort text generation (10 tokens)\nSummarization\nImage captioning\nGrid A\nAfghanistan\nAlbania\nAlgeria\nAmerican Samoa\nAngola\nAntigua and Barbuda\nArgentina\nArmenia\nAruba\nAustralia\nAustria\nAzerbaijan\nBahamas\nBahrain\nBangladesh\nBarbados\nBelarus\nBelgium\nBelize\nBenin\nBermuda\nBhutan\nBolivia\nBosnia and Herzegovina\nBotswana\nBrazil\nBritish Virgin Islands\nBrunei\nBulgaria\nBurkina Faso\nBurundi\nCambodia\nCameroon\nCanada\nCape Verde\nCayman Islands\nCentral African Republic\nChad\nChile\nChina\nColombia\nComoros\nCongo\nCook Islands\nCosta Rica\nCote d'Ivoire\nCroatia\nCuba\nCyprus\nCzechia\nDemocratic Republic of Congo\nDenmark\nDjibouti\nDominica\nDominican Republic\nEast Timor\nEcuador\nEgypt\nEl Salvador\nEquatorial Guinea\nEritrea\nEstonia\nEswatini\nEthiopia\nFalkland Islands\nFaroe Islands\nFiji\nFinland\nFrance\nFrench Guiana\nFrench Polynesia\nGabon\nGambia\nGeorgia\nGermany\nGhana\nGibraltar\nGreece\nGreenland\nGrenada\nGuadeloupe\nGuam\nGuatemala\nGuinea\nGuinea-Bissau\nGuyana\nHaiti\nHonduras\nHong Kong\nHungary\nIceland\nIndia\nIndonesia\nIran\nIraq\nIreland\nIsrael\nItaly\nJamaica\nJapan\nJordan\nKazakhstan\nKenya\nKiribati\nKuwait\nKyrgyzstan\nLaos\nLatvia\nLebanon\nLesotho\nLiberia\nLibya\nLithuania\nLuxembourg\nMacao\nMadagascar\nMalawi\nMalaysia\nMaldives\nMali\nMalta\nMartinique\nMauritania\nMauritius\nMexico\nMoldova\nMongolia\nMontenegro\nMontserrat\nMorocco\nMozambique\nMyanmar\nNamibia\nNauru\nNepal\nNetherlands\nNew Caledonia\nNew Zealand\nNicaragua\nNiger\nNigeria\nNorth Korea\nNorth Macedonia\nNorway\nOman\nPakistan\nPalestine\nPanama\nPapua New Guinea\nParaguay\nPeru\nPhilippines\nPoland\nPortugal\nPuerto Rico\nQatar\nReunion\nRomania\nRussia\nRwanda\nSaint Helena\nSaint Kitts and Nevis\nSaint Lucia\nSaint Pierre and Miquelon\nSaint Vincent and the Grenadines\nSamoa\nSao Tome and Principe\nSaudi Arabia\nSenegal\nSerbia\nSeychelles\nSierra Leone\nSingapore\nSlovakia\nSlovenia\nSolomon Islands\nSomalia\nSouth Africa\nSouth Korea\nSouth Sudan\nSpain\nSri Lanka\nSudan\nSuriname\nSweden\nSwitzerland\nSyria\nTaiwan\nTajikistan\nTanzania\nThailand\nTogo\nTonga\nTrinidad and Tobago\nTunisia\nTurkey\nTurkmenistan\nTurks and Caicos Islands\nUganda\nUkraine\nUnited Arab Emirates\nUnited Kingdom\nUnited States\nUnited States Virgin Islands\nUruguay\nUzbekistan\nVanuatu\nVenezuela\nVietnam\nYemen\nZambia\nZimbabwe\nAfrica\nAsia\nEurope\nEuropean Union (27)\nNorth America\nOceania\nSouth America\nWorld\nGrid B\nAfghanistan\nAlbania\nAlgeria\nAmerican Samoa\nAngola\nAntigua and Barbuda\nArgentina\nArmenia\nAruba\nAustralia\nAustria\nAzerbaijan\nBahamas\nBahrain\nBangladesh\nBarbados\nBelarus\nBelgium\nBelize\nBenin\nBermuda\nBhutan\nBolivia\nBosnia and Herzegovina\nBotswana\nBrazil\nBritish Virgin Islands\nBrunei\nBulgaria\nBurkina Faso\nBurundi\nCambodia\nCameroon\nCanada\nCape Verde\nCayman Islands\nCentral African Republic\nChad\nChile\nChina\nColombia\nComoros\nCongo\nCook Islands\nCosta Rica\nCote d'Ivoire\nCroatia\nCuba\nCyprus\nCzechia\nDemocratic Republic of Congo\nDenmark\nDjibouti\nDominica\nDominican Republic\nEast Timor\nEcuador\nEgypt\nEl Salvador\nEquatorial Guinea\nEritrea\nEstonia\nEswatini\nEthiopia\nFalkland Islands\nFaroe Islands\nFiji\nFinland\nFrance\nFrench Guiana\nFrench Polynesia\nGabon\nGambia\nGeorgia\nGermany\nGhana\nGibraltar\nGreece\nGreenland\nGrenada\nGuadeloupe\nGuam\nGuatemala\nGuinea\nGuinea-Bissau\nGuyana\nHaiti\nHonduras\nHong Kong\nHungary\nIceland\nIndia\nIndonesia\nIran\nIraq\nIreland\nIsrael\nItaly\nJamaica\nJapan\nJordan\nKazakhstan\nKenya\nKiribati\nKuwait\nKyrgyzstan\nLaos\nLatvia\nLebanon\nLesotho\nLiberia\nLibya\nLithuania\nLuxembourg\nMacao\nMadagascar\nMalawi\nMalaysia\nMaldives\nMali\nMalta\nMartinique\nMauritania\nMauritius\nMexico\nMoldova\nMongolia\nMontenegro\nMontserrat\nMorocco\nMozambique\nMyanmar\nNamibia\nNauru\nNepal\nNetherlands\nNew Caledonia\nNew Zealand\nNicaragua\nNiger\nNigeria\nNorth Korea\nNorth Macedonia\nNorway\nOman\nPakistan\nPalestine\nPanama\nPapua New Guinea\nParaguay\nPeru\nPhilippines\nPoland\nPortugal\nPuerto Rico\nQatar\nReunion\nRomania\nRussia\nRwanda\nSaint Helena\nSaint Kitts and Nevis\nSaint Lucia\nSaint Pierre and Miquelon\nSaint Vincent and the Grenadines\nSamoa\nSao Tome and Principe\nSaudi Arabia\nSenegal\nSerbia\nSeychelles\nSierra Leone\nSingapore\nSlovakia\nSlovenia\nSolomon Islands\nSomalia\nSouth Africa\nSouth Korea\nSouth Sudan\nSpain\nSri Lanka\nSudan\nSuriname\nSweden\nSwitzerland\nSyria\nTaiwan\nTajikistan\nTanzania\nThailand\nTogo\nTonga\nTrinidad and Tobago\nTunisia\nTurkey\nTurkmenistan\nTurks and Caicos Islands\nUganda\nUkraine\nUnited A",
+    "console": [],
+    "requestFails": []
+  },
+  {
+    "route": "#/data",
+    "viewport": "desktop",
+    "status": null,
+    "screenshot": "web/screenshots/audit-data-desktop.png",
+    "h1": "Data & methods.",
+    "charts": 0,
+    "controls": [],
+    "badges": [
+      "EMPIRICAL",
+      "REFERENCE",
+      "SCENARIO",
+      "EMPIRICAL"
+    ],
+    "text": "T\nTOKWATT\nENERGY INTELLIGENCE\n◈\nStory\n⌁\nEvidence\n▥\nCharts\n↗\nScale-up\n◎\nCarbon\n⌘\nMethods\n STATIC RESEARCH BUILD\nv0.1.0 · DATA-AWARE\nRESEARCH / METHODS\nBADJI MOKHTAR–ANNABA UNIVERSITY\nTW\nREPRODUCIBILITY\nData & methods.\n\nA transparent record of provenance, definitions, data contracts and methodological limitations.\n\nDATA LAYERS\nEMPIRICAL\n\nPublished estimate rows, observed source/task coverage and derived distributions.\n\nREFERENCE\n\nCurated task defaults, grid carbon factors, macro benchmarks and conversion parameters.\n\nSCENARIO\n\nEditable usage profiles, population multipliers and conditional projections.\n\nSOURCE TABLES\nestimates.csv\nLOADED\nsources.csv\nLOADED\ntasks.csv\nLOADED\ntask_defaults.csv\nLOADED\ntoken_factors.csv\nLOADED\nmacro.csv\nLOADED\ngrid_carbon.csv\nLOADED\nequivalents.csv\nLOADED\nboundary_components.csv\nLOADED\nparameters.csv\nLOADED\nDATA CONTRACT STATUS\nEMPIRICAL\n132 / 134 scalar-energy records\n\nRecords without scalar energy: TWE0126, TWE0128.\n\nDataset version: TokWatt v0.1.0. Source manifest and SHA-256 hashes are generated alongside this bundle.\n\nThe pipeline is the single source for dashboard metrics. It records file hashes and keeps reported measurements distinct from harmonized estimates and reference values.\nTokWatt research dashboard · Data v0.1.0 · Built for academic exploration",
+    "console": [],
+    "requestFails": []
+  },
+  {
+    "route": "#/",
+    "viewport": "mobile",
+    "status": 200,
+    "screenshot": "web/screenshots/audit-root-mobile.png",
+    "h1": "Six orders\nof magnitude.",
+    "charts": 2,
+    "controls": [
+      {
+        "tag": "a",
+        "type": "",
+        "text": "Explore the evidence ↗"
+      },
+      {
+        "tag": "a",
+        "type": "",
+        "text": "Project repository ↗"
+      },
+      {
+        "tag": "button",
+        "type": "submit",
+        "text": "01\nThe span\nOne universal number cannot describe radically different workloads. "
+      },
+      {
+        "tag": "button",
+        "type": "submit",
+        "text": "02\nThe chat paradox\nA wide pooled range can hide differences in model scale and "
+      },
+      {
+        "tag": "button",
+        "type": "submit",
+        "text": "03\nWho is speaking?\nEstimate count is not the same as independent evidence. Sour"
+      },
+      {
+        "tag": "button",
+        "type": "submit",
+        "text": "04\nWhat is counted?\nAccelerator energy, host energy, idle capacity, facility ove"
+      },
+      {
+        "tag": "button",
+        "type": "submit",
+        "text": "05\nWhere it runs\nOperational carbon depends on both energy use and the carbon in"
+      },
+      {
+        "tag": "button",
+        "type": "submit",
+        "text": "06\nWhat it means at scale\nPopulation-scale calculations are conditional stress t"
+      },
+      {
+        "tag": "button",
+        "type": "submit",
+        "text": "07\nUnder the hood\nToken counts, latency and energy are related, but task definit"
+      },
+      {
+        "tag": "button",
+        "type": "submit",
+        "text": "08\nWhat we can conclude\nThe evidence supports careful comparison, not a universa"
+      },
+      {
+        "tag": "button",
+        "type": "submit",
+        "text": "← Previous"
+      },
+      {
+        "tag": "button",
+        "type": "submit",
+        "text": "Next chapter →"
+      }
+    ],
+    "badges": [
+      "EMPIRICAL",
+      "EMPIRICAL",
+      "REFERENCE",
+      "REFERENCE",
+      "EMPIRICAL"
+    ],
+    "text": "T\nTOKWATT\nENERGY INTELLIGENCE\nStory\nEvidence\nCharts\nScale-up\nCarbon\nMethods\nRESEARCH / STORY\nBADJI MOKHTAR–ANNABA UNIVERSITY\nTW\n A BOUNDARY-AWARE INVESTIGATION\nSix orders\nof magnitude.\n\nHow much electricity does one AI request use? The honest answer depends on what the request does, what the system counts, and where the workload runs.\n\nExplore the evidence ↗\nProject repository ↗\n01 — 08 CHAPTERS\n~12 MIN READ\nDATASET v0.1.0\nWh\nENERGY / REQUEST\nTEXT\nIMAGE\nAGENTIC\nTHE ENERGY LANDSCAPE LOG SCALE\nValid estimates\nEMPIRICAL\n132records\nSource studies\nEMPIRICAL\n22sources\nTask definitions\nREFERENCE\n20tasks\nGrid profiles\nREFERENCE\n220regions\nTHE INVESTIGATION\nFollow the evidence.\n01 / STORY\n01\nThe span\nOne universal number cannot describe radically different workloads. The observed range stretches across multiple orders of magnitude.\n↗\n02\nThe chat paradox\nA wide pooled range can hide differences in model scale and deployment. Matched comparisons are more informative.\n↗\n03\nWho is speaking?\nEstimate count is not the same as independent evidence. Source concentration changes how confidently results generalise.\n↗\n04\nWhat is counted?\nAccelerator energy, host energy, idle capacity, facility overhead and embodied impacts are different system boundaries.\n↗\n05\nWhere it runs\nOperational carbon depends on both energy use and the carbon intensity of the electricity supply.\n↗\n06\nWhat it means at scale\nPopulation-scale calculations are conditional stress tests, not forecasts.\n↗\n07\nUnder the hood\nToken counts, latency and energy are related, but task definitions and model assumptions can confound pooled correlations.\n↗\n08\nWhat we can conclude\nThe evidence supports careful comparison, not a universal energy-per-prompt claim. Limits and uncertainty remain visible.\n↗\nCHAPTER 01\nEMPIRICAL\nThe span\n\nOne universal number cannot describe radically different workloads. The observed range stretches across multiple orders of magnitude.\n\n0.001 Wh\n1 Wh\n1,000 Wh\n10,000 Wh\nText classification\n0,002\nExtractive question answering\n0,003\nMasked language modelling\n0,003\nToken classification\n0,005\nImage classification\n0,008\nObject detection\n0,043\nShort text generation (10 tokens)\n0,053\nSummarization\n0,055\nImage captioning\n0,071\nShort chat answer\n0,34\nGenerate one image\n1,223\nLonger chat answer\n2,33\nChat over a long document\n2,875\nReasoning answer\n4,742\nVery long input\n40\nGenerate one short video\n123,7\nOne task delegated to an AI agent\n150\nOne coding-agent session\n320,5\nOne developer-day of coding agents\n2 150\nReference range\nCentral reference\nPublished estimate\n← Previous\nNext chapter →\n“\nTHE CENTRAL ARGUMENT\nEnergy is not a property of “AI”.\n\nIt is a property of a workload, a model and deployment, a measurement boundary, and an electricity system.\n\nTokWatt research dashboard · Data v0.1.0 · Built for academic exploration",
+    "console": [],
+    "requestFails": []
+  },
+  {
+    "route": "#/explore",
+    "viewport": "mobile",
+    "status": null,
+    "screenshot": "web/screenshots/audit-explore-mobile.png",
+    "h1": "Evidence explorer.",
+    "charts": 1,
+    "controls": [
+      {
+        "tag": "input",
+        "type": "text",
+        "text": "Search model, task, source or estimate ID…"
+      },
+      {
+        "tag": "select",
+        "type": "select-one",
+        "text": "All families\nagentic\nclassic\nimage\ntext\nvideo"
+      },
+      {
+        "tag": "button",
+        "type": "submit",
+        "text": "↓ Export CSV"
+      }
+    ],
+    "badges": [
+      "EMPIRICAL",
+      "EMPIRICAL",
+      "EMPIRICAL",
+      "EMPIRICAL",
+      "EMPIRICAL",
+      "EMPIRICAL",
+      "EMPIRICAL",
+      "EMPIRICAL",
+      "EMPIRICAL",
+      "EMPIRICAL",
+      "EMPIRICAL",
+      "EMPIRICAL",
+      "EMPIRICAL",
+      "EMPIRICAL",
+      "EMPIRICAL",
+      "EMPIRICAL",
+      "EMPIRICAL",
+      "EMPIRICAL",
+      "EMPIRICAL",
+      "EMPIRICAL",
+      "EMPIRICAL",
+      "EMPIRICAL",
+      "EMPIRICAL",
+      "EMPIRICAL",
+      "EMPIRICAL",
+      "EMPIRICAL",
+      "EMPIRICAL",
+      "EMPIRICAL",
+      "EMPIRICAL",
+      "EMPIRICAL"
+    ],
+    "text": "T\nTOKWATT\nENERGY INTELLIGENCE\nStory\nEvidence\nCharts\nScale-up\nCarbon\nMethods\nRESEARCH / EVIDENCE\nBADJI MOKHTAR–ANNABA UNIVERSITY\nTW\nINTERACTIVE DATASET\nEvidence explorer.\n\nInspect published estimates, trace each record to its source, and compare the tasks and system boundaries behind the numbers.\n\nAll families\nagentic\nclassic\nimage\ntext\nvideo\n134 / 134 records\n↓ Export CSV\nESTIMATE\tTASK\tFAMILY\tMODEL\tSOURCE\tENERGY\tMETHOD\tLAYER\nTWE0001\tchat_short\tTEXT\tGemini Apps (models serving the median prompt)\tGoogle 2025\t0,24 Wh\tmeasured\tEMPIRICAL\nTWE0002\tchat_short\tTEXT\tGemini Apps (models serving the median prompt)\tGoogle 2025\t0,1 Wh\tmeasured\tEMPIRICAL\nTWE0003\tchat_short\tTEXT\tChatGPT (default model at the time)\tAltman 2025\t0,34 Wh\tdisclosed\tEMPIRICAL\nTWE0004\tchat_short\tTEXT\tGPT-4o (assumed ~100B active parameters)\tEpoch AI 2025\t0,3 Wh\tmodeled\tEMPIRICAL\nTWE0005\tlong_document\tTEXT\tGPT-4o (assumed)\tEpoch AI 2025\t2,5 Wh\tmodeled\tEMPIRICAL\nTWE0006\tvery_long_input\tTEXT\tGPT-4o (assumed)\tEpoch AI 2025\t40 Wh\tmodeled\tEMPIRICAL\nTWE0007\tchat_short\tTEXT\tFrontier-scale open models (modeled)\tOviedo et al. 2026\t0,31 Wh\tmodeled\tEMPIRICAL\nTWE0008\tchat_reasoning\tTEXT\tFrontier-scale open models (modeled)\tOviedo et al. 2026\t3,91 Wh\tmodeled\tEMPIRICAL\nTWE0009\tchat_short\tTEXT\tLlama 3.1 405B\tML.ENERGY Benchmark\t0,21 Wh\tmeasured\tEMPIRICAL\nTWE0010\tchat_short\tTEXT\tMixtral 8x22B\tML.ENERGY Benchmark\t0,18 Wh\tmeasured\tEMPIRICAL\nTWE0011\tchat_short\tTEXT\tGPT-4.1\tJegham et al. 2025\t0,871 Wh\tmodeled\tEMPIRICAL\nTWE0012\tchat_medium\tTEXT\tGPT-4.1\tJegham et al. 2025\t3,161 Wh\tmodeled\tEMPIRICAL\nTWE0013\tlong_document\tTEXT\tGPT-4.1\tJegham et al. 2025\t4,833 Wh\tmodeled\tEMPIRICAL\nTWE0014\tchat_short\tTEXT\tGPT-4.1 mini\tJegham et al. 2025\t0,45 Wh\tmodeled\tEMPIRICAL\nTWE0015\tchat_medium\tTEXT\tGPT-4.1 mini\tJegham et al. 2025\t1,545 Wh\tmodeled\tEMPIRICAL\nTWE0016\tlong_document\tTEXT\tGPT-4.1 mini\tJegham et al. 2025\t2,122 Wh\tmodeled\tEMPIRICAL\nTWE0017\tchat_short\tTEXT\tGPT-4.1 nano\tJegham et al. 2025\t0,207 Wh\tmodeled\tEMPIRICAL\nTWE0018\tchat_medium\tTEXT\tGPT-4.1 nano\tJegham et al. 2025\t0,575 Wh\tmodeled\tEMPIRICAL\nTWE0019\tlong_document\tTEXT\tGPT-4.1 nano\tJegham et al. 2025\t0,827 Wh\tmodeled\tEMPIRICAL\nTWE0020\tchat_reasoning\tTEXT\to4-mini (high)\tJegham et al. 2025\t3,649 Wh\tmodeled\tEMPIRICAL\nTWE0021\tchat_reasoning\tTEXT\to4-mini (high)\tJegham et al. 2025\t7,38 Wh\tmodeled\tEMPIRICAL\nTWE0022\tchat_reasoning\tTEXT\to4-mini (high)\tJegham et al. 2025\t7,237 Wh\tmodeled\tEMPIRICAL\nTWE0023\tchat_reasoning\tTEXT\to3\tJegham et al. 2025\t1,177 Wh\tmodeled\tEMPIRICAL\nTWE0024\tchat_reasoning\tTEXT\to3\tJegham et al. 2025\t5,153 Wh\tmodeled\tEMPIRICAL\nTWE0025\tchat_reasoning\tTEXT\to3\tJegham et al. 2025\t12,222 Wh\tmodeled\tEMPIRICAL\nTWE0026\tchat_reasoning\tTEXT\to3-mini (high)\tJegham et al. 2025\t3,012 Wh\tmodeled\tEMPIRICAL\nTWE0027\tchat_reasoning\tTEXT\to3-mini (high)\tJegham et al. 2025\t6,865 Wh\tmodeled\tEMPIRICAL\nTWE0028\tchat_reasoning\tTEXT\to3-mini (high)\tJegham et al. 2025\t5,389 Wh\tmodeled\tEMPIRICAL\nTWE0029\tchat_reasoning\tTEXT\to3-mini\tJegham et al. 2025\t0,674 Wh\tmodeled\tEMPIRICAL\nTWE0030\tchat_reasoning\tTEXT\to3-mini\tJegham et al. 2025\t2,423 Wh\tmodeled\tEMPIRICAL\nTWE0031\tchat_reasoning\tTEXT\to3-mini\tJegham et al. 2025\t3,525 Wh\tmodeled\tEMPIRICAL\nTWE0032\tchat_reasoning\tTEXT\to1\tJegham et al. 2025\t2,268 Wh\tmodeled\tEMPIRICAL\nTWE0033\tchat_reasoning\tTEXT\to1\tJegham et al. 2025\t4,047 Wh\tmodeled\tEMPIRICAL\nTWE0034\tchat_reasoning\tTEXT\to1\tJegham et al. 2025\t6,181 Wh\tmodeled\tEMPIRICAL\nTWE0035\tchat_reasoning\tTEXT\to1-mini\tJegham et al. 2025\t0,535 Wh\tmodeled\tEMPIRICAL\nTWE0036\tchat_reasoning\tTEXT\to1-mini\tJegham et al. 2025\t1,547 Wh\tmodeled\tEMPIRICAL\nTWE0037\tchat_reasoning\tTEXT\to1-mini\tJegham et al. 2025\t2,317 Wh\tmodeled\tEMPIRICAL\nTWE0038\tchat_short\tTEXT\tGPT-4o (Mar '25)\tJegham et al. 2025\t0,423 Wh\tmodeled\tEMPIRICAL\nTWE0039\tchat_medium\tTEXT\tGPT-4o (Mar '25)\tJegham et al. 2025\t1,215 Wh\tmodeled\tEMPIRICAL\nTWE0040\tlong_document\tTEXT\tGPT-4o (Mar '25)\tJegham et al. 2025\t2,875 Wh\tmodeled\tEMPIRICAL\nTWE0041\tchat_short\tTEXT\tGPT-4o mini\tJegham et al. 2025\t0,577 Wh\tmodeled\tEMPIRICAL\nTWE0042\tchat_medium\tTEXT\tGPT-4o mini\tJegham et al. 2025\t1,897 Wh\tmodeled\tEMPIRICAL\nTWE0043\tlong_document\tTEXT\tGPT-4o mini\tJegham et al. 2025\t3,098 Wh\tmodeled\tEMPIRICAL\nTWE0044\tchat_short\tTEXT\tGPT-4 Turbo\tJegham et al. 2025\t1,699 Wh\tmodeled\tEMPIRICAL\nTWE0045\tchat_medium\tTEXT\tGPT-4 Turbo\tJegham et al. 2025\t5,94 Wh\tmodeled\tEMPIRICAL\nTWE0046\tlong_document\tTEXT\tGPT-4 Turbo\tJegham et al. 2025\t9,877 Wh\tmodeled\tEMPIRICAL\nTWE0047\tchat_short\tTEXT\tGPT-4\tJegham et al. 2025\t1,797 Wh\tmodeled\tEMPIRICAL\nTWE0048\tchat_medium\tTEXT\tGPT-4\tJegham et al. 2025\t6,925 Wh\tmodeled\tEMPIRICAL\nTWE0049\tchat_reasoning\tTEXT\tDeepSeek-R1\tJegham et al. 2025\t19,251 Wh\tmodeled\tEMPIRICAL\nTWE0050\tchat_reasoning\tTEXT\tDeepSeek-R1\tJegham et al. 2025\t24,596 Wh\tmodeled\tEMPIRICAL\nTWE0051\tchat_reasoning\tTEXT\tDeepSeek-R1\tJegham et al. 2025\t29,078 Wh\tmodeled\tEMPIRICAL\nTWE0052\tchat_short\tTEXT\tDeepSeek-V3\tJegham et al. 2025\t2,777 Wh\tmodeled\tEMPIRICAL\nTWE0053\tchat_medium\tTEXT\tDeepSeek-V3\tJegham et al. 2025\t8,864 Wh\tmodeled\tEMPIRICAL\nTWE0054\tlong_documen",
+    "console": [],
+    "requestFails": []
+  },
+  {
+    "route": "#/charts",
+    "viewport": "mobile",
+    "status": null,
+    "screenshot": "web/screenshots/audit-charts-mobile.png",
+    "h1": "Charts & visual analysis.",
+    "charts": 30,
+    "controls": [
+      {
+        "tag": "select",
+        "type": "select-one",
+        "text": "All families\nagentic\nclassic\nimage\ntext\nvideo"
+      },
+      {
+        "tag": "select",
+        "type": "select-one",
+        "text": "All tasks\nagentic_coding_day\nagentic_coding_session\nagentic_task\nai_search_query"
+      },
+      {
+        "tag": "select",
+        "type": "select-one",
+        "text": "All methods\ndisclosed\nestimated_from_tokens\nlca\nmeasured\nmeasured_gpu_x2_heurist"
+      },
+      {
+        "tag": "select",
+        "type": "select-one",
+        "text": "All sources\nAltman 2025\nCouch 2026\nEpoch AI 2025\nGoogle 2025\nHausfather 2026\nHug"
+      },
+      {
+        "tag": "select",
+        "type": "select-one",
+        "text": "Harmonized energy (Wh)\nReported energy (Wh)"
+      },
+      {
+        "tag": "button",
+        "type": "submit",
+        "text": "Log Y: on"
+      }
+    ],
+    "badges": [],
+    "text": "T\nTOKWATT\nENERGY INTELLIGENCE\nStory\nEvidence\nCharts\nScale-up\nCarbon\nMethods\nRESEARCH / CHARTS\nBADJI MOKHTAR–ANNABA UNIVERSITY\nTW\nINTERACTIVE VISUAL LABORATORY ? NOTEBOOK FIGURES REBUILT\nCharts & visual analysis.\n\nExplore TokWatt evidence through linked filters. Empirical charts recompute from the generated dataset; reference/scenario panels stay explicitly labelled.\n\nWORKLOAD FAMILY\nAll families\nagentic\nclassic\nimage\ntext\nvideo\nTASK\nAll tasks\nagentic_coding_day\nagentic_coding_session\nagentic_task\nai_search_query\nchat_medium\nchat_reasoning\nchat_short\nextractive_qa\nimage_captioning\nimage_classification\nimage_generation\nlong_document\nmasked_lm\nobject_detection\nsummarization\ntext_classification\ntext_generation_10tok\ntoken_classification\nvery_long_input\nvideo_generation\nMETHOD\nAll methods\ndisclosed\nestimated_from_tokens\nlca\nmeasured\nmeasured_gpu_x2_heuristic\nmodeled\nsecondary_report\nSOURCE\nAll sources\nAltman 2025\nCouch 2026\nEpoch AI 2025\nGoogle 2025\nHausfather 2026\nHugging Face video benchmark 2025\nJegham et al. 2025\nLuccioni et al. 2024\nMIT Technology Review 2025\nML.ENERGY Benchmark\nMistral AI 2025\nOviedo et al. 2026\nde Vries 2023\nENERGY METRIC\nHarmonized energy (Wh)\nReported energy (Wh)\n132\nRECORDS IN VIEW\nREFERENCE ? n=19 ? VISUAL ANALYSIS\nEnergy ladder by task\n\nReference central/low/high ranges by task, sorted by central value (log scale).\n\nText classification\n0\nExtractive question answering\n0\nMasked language modelling\n0\nToken classification\n0\nImage classification\n0,01\nObject detection\n0,04\nShort text generation (10 tokens)\n0,05\nSummarization\n0,06\nImage captioning\n0,07\nShort chat answer\n0,34\nGenerate one image\n1,22\nLonger chat answer\n2,33\nChat over a long document\n2,88\nReasoning answer\n4,74\nVery long input\n40\nGenerate one short video\n123,7\nOne task delegated to an AI agent\n150\nOne coding-agent session\n320,5\nOne developer-day of coding agents\n2 150\nEMPIRICAL ? n=132 ? VISUAL ANALYSIS\nEnergy distribution (log bins)\n\nDistribution of positive selected energy measurements on a log10 scale.\n\n0,002\n0,006\n0,017\n0\n0,1\n0,3\n1\n2,6\n7,1\n19,5\n53,4\n146,2\n400,3\n1 095,9\nEMPIRICAL ? n=132 ? VISUAL ANALYSIS\nMean energy by task\n\nArithmetic mean of selected metric. Tasks with no matching records are omitted.\n\nagentic_coding_day\n2 150\nagentic_coding_session\n366,67\nagentic_task\n150\nvideo_generation\n136,96\nvery_long_input\n40\nchat_reasoning\n8,05\nlong_document\n6\nchat_medium\n3\nimage_generation\n1,67\nchat_short\n0,81\nimage_captioning\n0,07\nsummarization\n0,06\ntext_generation_10tok\n0,05\nobject_detection\n0,04\nimage_classification\n0,01\ntoken_classification\n0\nextractive_qa\n0\nmasked_lm\n0\ntext_classification\n0\nEMPIRICAL ? n=132 ? VISUAL ANALYSIS\nMedian energy by task\n\nMedian of selected metric; more robust to extreme high-energy records.\n\nagentic_coding_day\n2 150\nagentic_coding_session\n459\nagentic_task\n150\nvery_long_input\n40\nvideo_generation\n29,3\nchat_reasoning\n4,33\nlong_document\n3,4\nchat_medium\n2,33\nimage_generation\n1,37\nchat_short\n0,45\nimage_captioning\n0,07\nsummarization\n0,06\ntext_generation_10tok\n0,05\nobject_detection\n0,04\nimage_classification\n0,01\ntoken_classification\n0\nextractive_qa\n0\nmasked_lm\n0\ntext_classification\n0\nEMPIRICAL ? n=134 ? VISUAL ANALYSIS\nEvidence concentration\n\nNumber of visible records contributed by each source (top 12).\n\nJegham et al. 2025\n91\nLuccioni et al. 2024\n11\nHugging Face video benchmark 2025\n7\nMIT Technology Review 2025\n6\nHausfather 2026\n4\nEpoch AI 2025\n3\nGoogle 2025\n2\nOviedo et al. 2026\n2\nML.ENERGY Benchmark\n2\nde Vries 2023\n2\nCouch 2026\n2\nAltman 2025\n1\nEMPIRICAL ? n=134 ? VISUAL ANALYSIS\nFamily coverage\n\nCount of records by task family under current filters.\n\nagentic\n6\nclassic\n9\nimage\n4\ntext\n106\nvideo\n9\nEMPIRICAL ? n=134 ? VISUAL ANALYSIS\nReported vs harmonized energy\n\nEach point is a record with both numeric values. Axes are log10.\n\n0\n0\n0,055\n12,8\n3 000\n0\n0\n0,055\n12,8\n3 000\nReported Wh (log10)\nHarmonized Wh (log10)\nREFERENCE ? VISUAL ANALYSIS\nTask ? grid operational emissions\n\nReference calculation: central Wh / 1000 ? grid gCO2e/kWh = gCO2e per task.\n\nAfghanistan\nAlbania\nAlgeria\nAmerican Samoa\nAngola\nAntigua and Barbuda\nArgentina\nArmenia\nagentic_coding_day\n282,3\n54,2\n1 360,7\n1 313,9\n398,6\n1 278,4\n743,9\n455,6\nagentic_coding_session\n42,1\n8,1\n202,8\n195,9\n59,4\n190,6\n110,9\n67,9\nagentic_task\n19,7\n3,8\n94,9\n91,7\n27,8\n89,2\n51,9\n31,8\nai_search_query\n?\n?\n?\n?\n?\n?\n?\n?\nchat_medium\n0,31\n0,06\n1,5\n1,4\n0,43\n1,4\n0,81\n0,49\nchat_reasoning\n0,62\n0,12\n3\n2,9\n0,88\n2,8\n1,6\n1\nchat_short\n0,04\n0,01\n0,22\n0,21\n0,06\n0,2\n0,12\n0,07\nextractive_qa\n0\n0\n0\n0\n0\n0\n0\n0\nimage_captioning\n0,01\n0\n0,05\n0,04\n0,01\n0,04\n0,02\n0,02\nimage_classification\n0\n0\n0,01\n0\n0\n0\n0\n0\nimage_generation\n0,16\n0,03\n0,77\n0,75\n0,23\n0,73\n0,42\n0,26\nlong_document\n0,38\n0,07\n1,8\n1,8\n0,53\n1,7\n0,99\n0,61\nmasked_lm\n0\n0\n0\n0\n0\n0\n0\n0\nobject_detection\n0,01\n0\n0,03\n0,03\n0,01\n0,03\n0,01\n0,01\nREFERENCE ? n=19 ? VISUAL ANALYSIS\nTask reference ranges (central)\n\nCurated central reference values by task from task_defaults.\n\nOne developer-day of coding agents\n2 150\nOne coding-agent session\n320,5\nOne task d",
+    "console": [
+      "[error]Error: <path> attribute d: Expected number, \"M60 12V{H}\"."
+    ],
+    "requestFails": []
+  },
+  {
+    "route": "#/simulator",
+    "viewport": "mobile",
+    "status": null,
+    "screenshot": "web/screenshots/audit-simulator-mobile.png",
+    "h1": "Scale-up simulator.",
+    "charts": 1,
+    "controls": [
+      {
+        "tag": "select",
+        "type": "select-one",
+        "text": "Short chat answer\nLonger chat answer\nReasoning answer\nChat over a long document\n"
+      },
+      {
+        "tag": "input",
+        "type": "range",
+        "text": "5"
+      },
+      {
+        "tag": "input",
+        "type": "range",
+        "text": "100000000"
+      }
+    ],
+    "badges": [
+      "SCENARIO",
+      "SCENARIO"
+    ],
+    "text": "T\nTOKWATT\nENERGY INTELLIGENCE\nStory\nEvidence\nCharts\nScale-up\nCarbon\nMethods\nRESEARCH / SCALE-UP\nBADJI MOKHTAR–ANNABA UNIVERSITY\nTW\nSCENARIO LABORATORY\nScale-up simulator.\n\nTranslate a daily AI-use profile into energy and average power. Every output is conditional on the selected assumptions.\n\nSCENARIO INPUTS\nSCENARIO\nTask profile\nShort chat answer\nLonger chat answer\nReasoning answer\nChat over a long document\nVery long input\nOne task delegated to an AI agent\nOne coding-agent session\nOne developer-day of coding agents\nGenerate one image\nGenerate one short video\nText classification\nExtractive question answering\nMasked language modelling\nToken classification\nImage classification\nObject detection\nShort text generation (10 tokens)\nSummarization\nImage captioning\nRequests per person / day\n5\nPopulation\n100 million\nAssumes a constant task reference value and uniform daily activity. This is not an adoption forecast and excludes network, training, idle and embodied impacts.\nMODEL OUTPUTS\nSCENARIO\nDaily energy\n1,7 Wh / person\nAverage power\n0,007 GW\nAnnual electricity (central)\n0,06 TWh\nAnnual reference range\n0,03–0,18 TWh\nAverage power range\n0,003–0,021 GW\nTask reference (central)\n0.34 Wh\nReference range / person / day\n0,8–4,95 Wh\nP [GW] = users × Wh/person/day ÷ 24 ÷ 10⁹\nTokWatt research dashboard · Data v0.1.0 · Built for academic exploration",
+    "console": [],
+    "requestFails": []
+  },
+  {
+    "route": "#/carbon",
+    "viewport": "mobile",
+    "status": null,
+    "screenshot": "web/screenshots/audit-carbon-mobile.png",
+    "h1": "Same task. Different grid.",
+    "charts": 1,
+    "controls": [
+      {
+        "tag": "select",
+        "type": "select-one",
+        "text": "Short chat answer\nLonger chat answer\nReasoning answer\nChat over a long document\n"
+      },
+      {
+        "tag": "select",
+        "type": "select-one",
+        "text": "Afghanistan\nAlbania\nAlgeria\nAmerican Samoa\nAngola\nAntigua and Barbuda\nArgentina\n"
+      },
+      {
+        "tag": "select",
+        "type": "select-one",
+        "text": "Afghanistan\nAlbania\nAlgeria\nAmerican Samoa\nAngola\nAntigua and Barbuda\nArgentina\n"
+      }
+    ],
+    "badges": [
+      "REFERENCE"
+    ],
+    "text": "T\nTOKWATT\nENERGY INTELLIGENCE\nStory\nEvidence\nCharts\nScale-up\nCarbon\nMethods\nRESEARCH / CARBON\nBADJI MOKHTAR–ANNABA UNIVERSITY\nTW\nELECTRICITY SYSTEMS\nSame task. Different grid.\n\nOperational emissions are calculated by multiplying task electricity by the carbon intensity of the electricity system serving the workload.\n\nGRID COMPARISON\nREFERENCE\nTask\nShort chat answer\nLonger chat answer\nReasoning answer\nChat over a long document\nVery long input\nOne task delegated to an AI agent\nOne coding-agent session\nOne developer-day of coding agents\nGenerate one image\nGenerate one short video\nText classification\nExtractive question answering\nMasked language modelling\nToken classification\nImage classification\nObject detection\nShort text generation (10 tokens)\nSummarization\nImage captioning\nGrid A\nAfghanistan\nAlbania\nAlgeria\nAmerican Samoa\nAngola\nAntigua and Barbuda\nArgentina\nArmenia\nAruba\nAustralia\nAustria\nAzerbaijan\nBahamas\nBahrain\nBangladesh\nBarbados\nBelarus\nBelgium\nBelize\nBenin\nBermuda\nBhutan\nBolivia\nBosnia and Herzegovina\nBotswana\nBrazil\nBritish Virgin Islands\nBrunei\nBulgaria\nBurkina Faso\nBurundi\nCambodia\nCameroon\nCanada\nCape Verde\nCayman Islands\nCentral African Republic\nChad\nChile\nChina\nColombia\nComoros\nCongo\nCook Islands\nCosta Rica\nCote d'Ivoire\nCroatia\nCuba\nCyprus\nCzechia\nDemocratic Republic of Congo\nDenmark\nDjibouti\nDominica\nDominican Republic\nEast Timor\nEcuador\nEgypt\nEl Salvador\nEquatorial Guinea\nEritrea\nEstonia\nEswatini\nEthiopia\nFalkland Islands\nFaroe Islands\nFiji\nFinland\nFrance\nFrench Guiana\nFrench Polynesia\nGabon\nGambia\nGeorgia\nGermany\nGhana\nGibraltar\nGreece\nGreenland\nGrenada\nGuadeloupe\nGuam\nGuatemala\nGuinea\nGuinea-Bissau\nGuyana\nHaiti\nHonduras\nHong Kong\nHungary\nIceland\nIndia\nIndonesia\nIran\nIraq\nIreland\nIsrael\nItaly\nJamaica\nJapan\nJordan\nKazakhstan\nKenya\nKiribati\nKuwait\nKyrgyzstan\nLaos\nLatvia\nLebanon\nLesotho\nLiberia\nLibya\nLithuania\nLuxembourg\nMacao\nMadagascar\nMalawi\nMalaysia\nMaldives\nMali\nMalta\nMartinique\nMauritania\nMauritius\nMexico\nMoldova\nMongolia\nMontenegro\nMontserrat\nMorocco\nMozambique\nMyanmar\nNamibia\nNauru\nNepal\nNetherlands\nNew Caledonia\nNew Zealand\nNicaragua\nNiger\nNigeria\nNorth Korea\nNorth Macedonia\nNorway\nOman\nPakistan\nPalestine\nPanama\nPapua New Guinea\nParaguay\nPeru\nPhilippines\nPoland\nPortugal\nPuerto Rico\nQatar\nReunion\nRomania\nRussia\nRwanda\nSaint Helena\nSaint Kitts and Nevis\nSaint Lucia\nSaint Pierre and Miquelon\nSaint Vincent and the Grenadines\nSamoa\nSao Tome and Principe\nSaudi Arabia\nSenegal\nSerbia\nSeychelles\nSierra Leone\nSingapore\nSlovakia\nSlovenia\nSolomon Islands\nSomalia\nSouth Africa\nSouth Korea\nSouth Sudan\nSpain\nSri Lanka\nSudan\nSuriname\nSweden\nSwitzerland\nSyria\nTaiwan\nTajikistan\nTanzania\nThailand\nTogo\nTonga\nTrinidad and Tobago\nTunisia\nTurkey\nTurkmenistan\nTurks and Caicos Islands\nUganda\nUkraine\nUnited Arab Emirates\nUnited Kingdom\nUnited States\nUnited States Virgin Islands\nUruguay\nUzbekistan\nVanuatu\nVenezuela\nVietnam\nYemen\nZambia\nZimbabwe\nAfrica\nAsia\nEurope\nEuropean Union (27)\nNorth America\nOceania\nSouth America\nWorld\nGrid B\nAfghanistan\nAlbania\nAlgeria\nAmerican Samoa\nAngola\nAntigua and Barbuda\nArgentina\nArmenia\nAruba\nAustralia\nAustria\nAzerbaijan\nBahamas\nBahrain\nBangladesh\nBarbados\nBelarus\nBelgium\nBelize\nBenin\nBermuda\nBhutan\nBolivia\nBosnia and Herzegovina\nBotswana\nBrazil\nBritish Virgin Islands\nBrunei\nBulgaria\nBurkina Faso\nBurundi\nCambodia\nCameroon\nCanada\nCape Verde\nCayman Islands\nCentral African Republic\nChad\nChile\nChina\nColombia\nComoros\nCongo\nCook Islands\nCosta Rica\nCote d'Ivoire\nCroatia\nCuba\nCyprus\nCzechia\nDemocratic Republic of Congo\nDenmark\nDjibouti\nDominica\nDominican Republic\nEast Timor\nEcuador\nEgypt\nEl Salvador\nEquatorial Guinea\nEritrea\nEstonia\nEswatini\nEthiopia\nFalkland Islands\nFaroe Islands\nFiji\nFinland\nFrance\nFrench Guiana\nFrench Polynesia\nGabon\nGambia\nGeorgia\nGermany\nGhana\nGibraltar\nGreece\nGreenland\nGrenada\nGuadeloupe\nGuam\nGuatemala\nGuinea\nGuinea-Bissau\nGuyana\nHaiti\nHonduras\nHong Kong\nHungary\nIceland\nIndia\nIndonesia\nIran\nIraq\nIreland\nIsrael\nItaly\nJamaica\nJapan\nJordan\nKazakhstan\nKenya\nKiribati\nKuwait\nKyrgyzstan\nLaos\nLatvia\nLebanon\nLesotho\nLiberia\nLibya\nLithuania\nLuxembourg\nMacao\nMadagascar\nMalawi\nMalaysia\nMaldives\nMali\nMalta\nMartinique\nMauritania\nMauritius\nMexico\nMoldova\nMongolia\nMontenegro\nMontserrat\nMorocco\nMozambique\nMyanmar\nNamibia\nNauru\nNepal\nNetherlands\nNew Caledonia\nNew Zealand\nNicaragua\nNiger\nNigeria\nNorth Korea\nNorth Macedonia\nNorway\nOman\nPakistan\nPalestine\nPanama\nPapua New Guinea\nParaguay\nPeru\nPhilippines\nPoland\nPortugal\nPuerto Rico\nQatar\nReunion\nRomania\nRussia\nRwanda\nSaint Helena\nSaint Kitts and Nevis\nSaint Lucia\nSaint Pierre and Miquelon\nSaint Vincent and the Grenadines\nSamoa\nSao Tome and Principe\nSaudi Arabia\nSenegal\nSerbia\nSeychelles\nSierra Leone\nSingapore\nSlovakia\nSlovenia\nSolomon Islands\nSomalia\nSouth Africa\nSouth Korea\nSouth Sudan\nSpain\nSri Lanka\nSudan\nSuriname\nSweden\nSwitzerland\nSyria\nTaiwan\nTajikistan\nTanzania\nThailand\nTogo\nTonga\nTrinidad and Tobago\nTunisia\nTurkey\nTurkmenistan\nTurks and Caicos Islands\nUganda\nUkraine\nUnited Arab Emirates\nUnited Kingdom\nUnited States\nUnited States",
+    "console": [],
+    "requestFails": []
+  },
+  {
+    "route": "#/data",
+    "viewport": "mobile",
+    "status": null,
+    "screenshot": "web/screenshots/audit-data-mobile.png",
+    "h1": "Data & methods.",
+    "charts": 0,
+    "controls": [],
+    "badges": [
+      "EMPIRICAL",
+      "REFERENCE",
+      "SCENARIO",
+      "EMPIRICAL"
+    ],
+    "text": "T\nTOKWATT\nENERGY INTELLIGENCE\nStory\nEvidence\nCharts\nScale-up\nCarbon\nMethods\nRESEARCH / METHODS\nBADJI MOKHTAR–ANNABA UNIVERSITY\nTW\nREPRODUCIBILITY\nData & methods.\n\nA transparent record of provenance, definitions, data contracts and methodological limitations.\n\nDATA LAYERS\nEMPIRICAL\n\nPublished estimate rows, observed source/task coverage and derived distributions.\n\nREFERENCE\n\nCurated task defaults, grid carbon factors, macro benchmarks and conversion parameters.\n\nSCENARIO\n\nEditable usage profiles, population multipliers and conditional projections.\n\nSOURCE TABLES\nestimates.csv\nLOADED\nsources.csv\nLOADED\ntasks.csv\nLOADED\ntask_defaults.csv\nLOADED\ntoken_factors.csv\nLOADED\nmacro.csv\nLOADED\ngrid_carbon.csv\nLOADED\nequivalents.csv\nLOADED\nboundary_components.csv\nLOADED\nparameters.csv\nLOADED\nDATA CONTRACT STATUS\nEMPIRICAL\n132 / 134 scalar-energy records\n\nRecords without scalar energy: TWE0126, TWE0128.\n\nDataset version: TokWatt v0.1.0. Source manifest and SHA-256 hashes are generated alongside this bundle.\n\nThe pipeline is the single source for dashboard metrics. It records file hashes and keeps reported measurements distinct from harmonized estimates and reference values.\nTokWatt research dashboard · Data v0.1.0 · Built for academic exploration",
+    "console": [],
+    "requestFails": []
+  }
+]
